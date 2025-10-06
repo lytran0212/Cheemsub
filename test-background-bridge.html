@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Script Bridge Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        
+        .test-section {
+            background: #2a2a2a;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #404040;
+        }
+        
+        .test-button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .test-button:hover {
+            background: #0052a3;
+            transform: translateY(-1px);
+        }
+        
+        .test-button:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 10px 0;
+            border-left: 4px solid #0066cc;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .error {
+            border-left-color: #ff4444;
+            background: #2a1a1a;
+        }
+        
+        .success {
+            border-left-color: #44ff44;
+            background: #1a2a1a;
+        }
+        
+        .video-preview {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+        
+        .stat-card {
+            background: #333;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #ccc;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 CHEEMSUB Background Script Bridge Test</h1>
+    <p>Test cross-website video flashcard functionality với Background Script Bridge</p>
+    
+    <!-- Test 1: Background Script Connection -->
+    <div class="test-section">
+        <h2>🔗 Test 1: Background Script Connection</h2>
+        <p>Kiểm tra kết nối với Background Script và registry status</p>
+        <button class="test-button" onclick="testBackgroundConnection()">Test Connection</button>
+        <div id="connection-result" class="result" style="display: none;"></div>
+    </div>
+    
+    <!-- Test 2: Video Registry Stats -->
+    <div class="test-section">
+        <h2>📊 Test 2: Video Registry Statistics</h2>
+        <p>Xem thống kê video registry và cross-site access</p>
+        <button class="test-button" onclick="getRegistryStats()">Get Stats</button>
+        <div id="stats-container"></div>
+        <div id="stats-result" class="result" style="display: none;"></div>
+    </div>
+    
+    <!-- Test 3: Cross-Website Video List -->
+    <div class="test-section">
+        <h2>🎯 Test 3: Cross-Website Video Access</h2>
+        <p>Lấy danh sách tất cả video flashcards từ các website khác nhau</p>
+        <button class="test-button" onclick="getAllVideos()">Get All Videos</button>
+        <div id="video-list-result" class="result" style="display: none;"></div>
+    </div>
+    
+    <!-- Test 4: Play Cross-Website Video -->
+    <div class="test-section">
+        <h2>▶️ Test 4: Play Cross-Website Video</h2>
+        <p>Thử phát video flashcard từ website khác</p>
+        <input type="text" id="video-id" placeholder="Enter Video ID" style="padding: 8px; margin: 8px; background: #333; color: white; border: 1px solid #666; border-radius: 4px;">
+        <button class="test-button" onclick="testPlayVideo()">Play Video</button>
+        <div id="play-result" class="result" style="display: none;"></div>
+    </div>
+    
+    <!-- Test 5: Simulate Recording -->
+    <div class="test-section">
+        <h2>🎥 Test 5: Simulate Video Registration</h2>
+        <p>Tạo mock video để test registration system</p>
+        <button class="test-button" onclick="simulateVideoRegistration()">Register Mock Video</button>
+        <div id="register-result" class="result" style="display: none;"></div>
+    </div>
+    
+    <!-- Current Website Info -->
+    <div class="test-section">
+        <h2>🌐 Current Website Info</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="current-hostname">-</div>
+                <div class="stat-label">Hostname</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="current-protocol">-</div>
+                <div class="stat-label">Protocol</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="extension-available">-</div>
+                <div class="stat-label">Extension Available</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize page info
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-hostname').textContent = window.location.hostname;
+            document.getElementById('current-protocol').textContent = window.location.protocol;
+            document.getElementById('extension-available').textContent = typeof chrome !== 'undefined' && chrome.runtime ? 'Yes' : 'No';
+        });
+        
+        // Helper functions
+        function showResult(elementId, content, isError = false, isSuccess = false) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = typeof content === 'object' ? JSON.stringify(content, null, 2) : content;
+            element.className = `result ${isError ? 'error' : ''} ${isSuccess ? 'success' : ''}`;
+        }
+        
+        // Test 1: Background Connection
+        async function testBackgroundConnection() {
+            try {
+                showResult('connection-result', 'Testing background script connection...', false, false);
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getRegistryStats'
+                });
+                
+                if (response && response.success) {
+                    showResult('connection-result', {
+                        status: 'Connected successfully!',
+                        stats: response.stats
+                    }, false, true);
+                } else {
+                    showResult('connection-result', {
+                        status: 'Connection failed',
+                        error: response?.error || 'Unknown error'
+                    }, true);
+                }
+            } catch (error) {
+                showResult('connection-result', {
+                    status: 'Connection error',
+                    error: error.message
+                }, true);
+            }
+        }
+        
+        // Test 2: Registry Stats
+        async function getRegistryStats() {
+            try {
+                showResult('stats-result', 'Loading registry statistics...', false, false);
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getRegistryStats'
+                });
+                
+                if (response && response.success) {
+                    const stats = response.stats;
+                    
+                    // Update stats display
+                    const statsContainer = document.getElementById('stats-container');
+                    statsContainer.innerHTML = `
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.totalVideos}</div>
+                                <div class="stat-label">Total Videos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.websites.length}</div>
+                                <div class="stat-label">Websites</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.totalAccesses}</div>
+                                <div class="stat-label">Cross-Site Accesses</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${stats.recentVideos.length}</div>
+                                <div class="stat-label">Recent Videos</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showResult('stats-result', {
+                        websites: stats.websites,
+                        recentVideos: stats.recentVideos
+                    }, false, true);
+                } else {
+                    showResult('stats-result', {
+                        error: response?.error || 'Failed to get stats'
+                    }, true);
+                }
+            } catch (error) {
+                showResult('stats-result', {
+                    error: error.message
+                }, true);
+            }
+        }
+        
+        // Test 3: Get All Videos
+        async function getAllVideos() {
+            try {
+                showResult('video-list-result', 'Loading all video flashcards...', false, false);
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getVideoRegistry'
+                });
+                
+                if (response && response.success) {
+                    const videos = Object.entries(response.registry).map(([id, data]) => ({
+                        id,
+                        term: data.term,
+                        sourceWebsite: data.sourceWebsite,
+                        createdAt: new Date(data.registeredAt).toLocaleString('vi-VN')
+                    }));
+                    
+                    showResult('video-list-result', {
+                        totalVideos: videos.length,
+                        videos: videos.slice(0, 10), // Show first 10
+                        accessLog: Object.keys(response.accessLog).length + ' videos have access logs'
+                    }, false, true);
+                } else {
+                    showResult('video-list-result', {
+                        error: response?.error || 'Failed to get video list'
+                    }, true);
+                }
+            } catch (error) {
+                showResult('video-list-result', {
+                    error: error.message
+                }, true);
+            }
+        }
+        
+        // Test 4: Play Video
+        async function testPlayVideo() {
+            try {
+                const videoId = document.getElementById('video-id').value.trim();
+                if (!videoId) {
+                    showResult('play-result', 'Please enter a video ID', true);
+                    return;
+                }
+                
+                showResult('play-result', `Attempting to play video: ${videoId}...`, false, false);
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getCrossWebsiteVideo',
+                    videoId: videoId
+                });
+                
+                if (response && response.success) {
+                    showResult('play-result', {
+                        status: 'Video retrieved successfully!',
+                        metadata: response.videoData.metadata,
+                        cached: response.cached,
+                        videoSize: Math.round(response.videoData.videoBase64.length * 0.75 / 1024) + ' KB'
+                    }, false, true);
+                    
+                    // Try to trigger content script to play video
+                    try {
+                        await chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
+                            chrome.tabs.sendMessage(tabs[0].id, {
+                                action: 'playFlashcardVideo',
+                                noteId: videoId
+                            });
+                        });
+                    } catch (playError) {
+                        console.warn('Could not trigger video play:', playError);
+                    }
+                } else {
+                    showResult('play-result', {
+                        error: response?.error || 'Failed to get video'
+                    }, true);
+                }
+            } catch (error) {
+                showResult('play-result', {
+                    error: error.message
+                }, true);
+            }
+        }
+        
+        // Test 5: Mock Registration
+        async function simulateVideoRegistration() {
+            try {
+                const mockVideoId = 'mock_' + Date.now();
+                const mockMetadata = {
+                    term: 'Test Vocabulary',
+                    definition: 'This is a test definition for cross-website video',
+                    example: 'This is a test example sentence.',
+                    sourceWebsite: window.location.hostname,
+                    sourceUrl: window.location.href,
+                    createdAt: new Date().toISOString(),
+                    flashcardSettings: {
+                        autoPlay: true,
+                        loop: false,
+                        volume: 0.8
+                    }
+                };
+                
+                showResult('register-result', 'Registering mock video...', false, false);
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'registerVideo',
+                    videoId: mockVideoId,
+                    metadata: mockMetadata
+                });
+                
+                if (response && response.success) {
+                    showResult('register-result', {
+                        status: 'Mock video registered successfully!',
+                        videoId: mockVideoId,
+                        metadata: mockMetadata
+                    }, false, true);
+                } else {
+                    showResult('register-result', {
+                        error: response?.error || 'Failed to register video'
+                    }, true);
+                }
+            } catch (error) {
+                showResult('register-result', {
+                    error: error.message
+                }, true);
+            }
+        }
+    </script>
+</body>
+</html>

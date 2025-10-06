@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Close Buttons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .button-test {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            margin: 5px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .button-test img {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Close Buttons - All Should Use PNG Images</h1>
+    
+    <div class="test-section">
+        <h2>✅ Updated Close Buttons (Using PNG Images)</h2>
+        <p>All close buttons now use close.png instead of text characters and have no red background:</p>
+        
+        <div>
+            <h3>1. Flashcard Close Button (Icon Only)</h3>
+            <button class="button-test" id="closeFlashcard" style="background: transparent; width: 40px; height: 40px; padding: 8px;">
+                <img src="stickers/close.png" alt="close" style="width: 20px; height: 20px;">
+            </button>
+        </div>
+        
+        <div>
+            <h3>2. Vocabulary Sheet Close Button</h3>
+            <button class="button-test" id="closeNoteBtn">
+                <img src="stickers/close.png" alt="close"> Close
+            </button>
+        </div>
+        
+        <div>
+            <h3>3. Custom Shortcut Panel Close Button (Icon Only)</h3>
+            <button class="button-test" id="closeShortcutPanel" style="background: transparent; width: 32px; height: 32px; padding: 6px;">
+                <img src="stickers/close.png" alt="close" style="width: 16px; height: 16px;">
+            </button>
+        </div>
+        
+        <div>
+            <h3>4. Table Delete Buttons (Icon Only)</h3>
+            <button class="button-test delete-btn" style="background: transparent; width: 24px; height: 24px; padding: 4px;">
+                <img src="stickers/close.png" alt="delete" class="close-icon" style="width: 14px; height: 14px;">
+            </button>
+        </div>
+        
+        <div>
+            <h3>5. Column Delete Buttons (Icon Only)</h3>
+            <button class="button-test delete-column-btn" style="background: transparent; width: 20px; height: 20px; padding: 4px;">
+                <img src="stickers/close.png" alt="delete" class="close-icon" style="width: 12px; height: 12px;">
+            </button>
+        </div>
+        
+        <div>
+            <h3>6. Cache Panel Close Button (Icon Only)</h3>
+            <button class="button-test" id="closeCachePanel" style="background: transparent; width: 32px; height: 32px; padding: 8px;">
+                <img src="stickers/close.png" alt="close" class="close-icon" style="width: 16px; height: 16px;">
+            </button>
+        </div>
+        
+        <div>
+            <h3>7. Image Modal Close Button (Icon Only)</h3>
+            <button class="button-test" style="background: transparent; width: 36px; height: 36px; padding: 8px;">
+                <img src="stickers/close.png" alt="close" class="close-icon" style="width: 20px; height: 20px;">
+            </button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Implementation Details</h2>
+        <ul>
+            <li><strong>Flashcard Window:</strong> Uses close.png image in button with proper styling</li>
+            <li><strong>Vocabulary Sheet:</strong> Updated HTML structure to include image tag</li>
+            <li><strong>Custom Shortcut Panel:</strong> Modified button HTML with image element</li>
+            <li><strong>fixButtonImages Function:</strong> Enhanced to handle all close button IDs automatically</li>
+            <li><strong>Error Handling:</strong> Includes fallback logic for image loading failures</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Code Changes Summary</h2>
+        <pre style="background: #f8f8f8; padding: 10px; border-radius: 4px; overflow-x: auto;">
+✓ Flashcard: ✕ Close → &lt;img src="close.png"&gt; (icon only, no red background)
+✓ Vocabulary Sheet: ✕ → &lt;img src="close.png"&gt;  
+✓ Custom Shortcuts: ✕ Close → &lt;img src="close.png"&gt; (icon only, no red background)
+✓ Table Delete: ✕ → &lt;img src="close.png"&gt; (icon only, no red background)
+✓ Column Delete: × → &lt;img src="close.png"&gt; (icon only, no red background)
+✓ Cache Panel: ✕ → &lt;img src="close.png"&gt; (icon only)
+✓ Image Modal: ✕ → &lt;img src="close.png"&gt; (icon only)
+✓ fixButtonImages function enhanced with close-icon class support
+✓ All buttons have transparent background with hover effects
+✓ Consistent sizing and styling across all components
+        </pre>
+    </div>
+    
+    <script>
+        // Test that all buttons have images
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.button-test');
+            buttons.forEach(button => {
+                const img = button.querySelector('img');
+                if (img) {
+                    img.onerror = function() {
+                        this.style.border = '2px solid red';
+                        this.alt = 'Image failed to load';
+                    };
+                    img.onload = function() {
+                        this.style.border = '2px solid green';
+                    };
+                }
+            });
+        });
+    </script>
+</body>
+</html>

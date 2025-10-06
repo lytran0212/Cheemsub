@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Flashcard Scroll Fix - Cheemsubs Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-video {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .instructions {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+            margin-bottom: 20px;
+        }
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            color: #2e7d32;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .test-results {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            margin-top: 20px;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .before, .after {
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .before {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        .after {
+            background: #e8f5e8;
+            border-left: 4px solid #4caf50;
+        }
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ffeaa7;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .demo-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f9f9f9;
+        }
+        .demo-scroll {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: white;
+            margin: 10px 0;
+        }
+        .demo-content {
+            height: 400px;
+            background: linear-gradient(to bottom, #e3f2fd, #bbdefb, #90caf9, #64b5f6, #42a5f5);
+            padding: 20px;
+            color: #1565c0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Test Flashcard Scroll Fix</h1>
+        
+        <div class="instructions">
+            <h3>🎯 Hướng dẫn kiểm tra sửa lỗi Scroll trong Flashcard:</h3>
+            <ol>
+                <li>Đảm bảo extension Cheemsubs đã được load và active</li>
+                <li>Upload một file SRT với nhiều từ vựng để tạo flashcard có nội dung dài</li>
+                <li>Mở chế độ flashcard bằng cách click vào video</li>
+                <li>Click vào flashcard để lật sang mặt sau (text content)</li>
+                <li><strong>Test chính:</strong> Kéo scroll lên trên để xem nội dung phía trên</li>
+                <li>Kiểm tra xem có còn bị mất phần đầu của nội dung hay không</li>
+                <li>Scroll từ trên xuống dưới và ngược lại để test toàn bộ content</li>
+            </ol>
+        </div>
+        
+        <video class="test-video" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <div>Video test để kiểm tra extension</div>
+        </video>
+        
+        <div class="before-after">
+            <div class="before">
+                <h4>❌ Trước khi sửa:</h4>
+                <ul>
+                    <li>Content bị căn giữa theo chiều dọc</li>
+                    <li>Khi scroll lên hết, phần đầu bị mất</li>
+                    <li>Không thể xem được toàn bộ nội dung</li>
+                    <li>Layout không tối ưu cho content dài</li>
+                </ul>
+            </div>
+            <div class="after">
+                <h4>✅ Sau khi sửa:</h4>
+                <ul>
+                    <li>Content được sắp xếp từ trên xuống</li>
+                    <li>Có thể scroll xem toàn bộ nội dung</li>
+                    <li>Phần đầu không bị mất khi scroll lên</li>
+                    <li>Layout responsive và tối ưu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="demo-card">
+            <h4>🎨 Demo Scroll Behavior:</h4>
+            <p>Đây là demo cách scroll hoạt động sau khi sửa:</p>
+            <div class="demo-scroll">
+                <div class="demo-content">
+                    <h4>Phần đầu của nội dung</h4>
+                    <p>Đây là phần nội dung ở đầu. Trước khi sửa, phần này sẽ bị mất khi scroll lên hết.</p>
+                    <p>Nội dung ở giữa 1...</p>
+                    <p>Nội dung ở giữa 2...</p>
+                    <p>Nội dung ở giữa 3...</p>
+                    <p>Nội dung ở giữa 4...</p>
+                    <p>Nội dung ở giữa 5...</p>
+                    <h4>Phần cuối của nội dung</h4>
+                    <p>Đây là phần nội dung ở cuối. Bây giờ bạn có thể scroll lên để xem lại phần đầu mà không bị mất.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-results">
+            <h3>📋 Checklist kiểm tra:</h3>
+            <ul>
+                <li>☐ Extension loaded thành công</li>
+                <li>☐ SRT file uploaded với nhiều từ vựng</li>
+                <li>☐ Flashcard mode mở được</li>
+                <li>☐ Lật card sang mặt sau thành công</li>
+                <li>☐ <strong>Content scroll từ trên xuống dưới bình thường</strong></li>
+                <li>☐ <strong>Scroll lên trên không bị mất phần đầu</strong></li>
+                <li>☐ <strong>Toàn bộ nội dung có thể xem được</strong></li>
+                <li>☐ <strong>Layout responsive với content dài</strong></li>
+                <li>☐ <strong>Không còn content bị căn giữa và mất đi</strong></li>
+            </ul>
+        </div>
+        
+        <div class="note">
+            <strong>📝 Chi tiết sửa đổi:</strong><br>
+            - Loại bỏ <code>display: flex; align-items: center</code> từ cardBack container<br>
+            - Thêm <code>justify-content: flex-start</code> cho flashcardContent<br>
+            - Sử dụng <code>flex-direction: column</code> để sắp xếp content từ trên xuống<br>
+            - Thêm <code>padding-top</code> để tạo khoảng cách phù hợp<br>
+            - Đảm bảo content không bị cắt khi scroll lên trên cùng
+        </div>
+    </div>
+
+    <script>
+        // Log để debug
+        console.log('Flashcard scroll test page loaded');
+        
+        // Demo scroll behavior
+        const demoScroll = document.querySelector('.demo-scroll');
+        if (demoScroll) {
+            demoScroll.addEventListener('scroll', () => {
+                console.log('Demo scroll position:', demoScroll.scrollTop);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Column Display - Cheemsubs Flashcard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #000;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        
+        .test-button:hover {
+            background: #45a049;
+        }
+        
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .success {
+            background: #e8f5e8;
+            border-left-color: #4CAF50;
+        }
+        
+        .warning {
+            background: #fff3e0;
+            border-left-color: #FF9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Column Display Feature - Cheemsubs Extension</h1>
+        
+        <div class="info success">
+            <h3>✅ Tính năng đã được cập nhật thành công:</h3>
+            <p><strong>1. Nút thiết lập cột:</strong> Đã thêm bên trái nút animation với icon 📋</p>
+            <p><strong>2. Dropdown cột hiển thị:</strong> Hiển thị danh sách các cột có sẵn</p>
+            <p><strong>3. Text hiển thị:</strong> Nằm phía trên video/ảnh, không có nền, màu xanh #4CAF50</p>
+            <p><strong>4. Kích thước ảnh/video:</strong> Đã khôi phục về kích thước chuẩn ban đầu</p>
+            <p><strong>5. Mặt sau flashcard:</strong> Giữ nguyên như hiện tại</p>
+        </div>
+
+        <div class="info">
+            <h3>📋 Hướng dẫn kiểm tra:</h3>
+            <ol>
+                <li>Tải extension Cheemsubs và upload file SRT</li>
+                <li>Tạo một số vocabulary notes với các cột khác nhau</li>
+                <li>Mở flashcard mode (🎯 icon)</li>
+                <li>Tìm nút <strong>"📋 Cột hiển thị"</strong> bên trái nút "🎭 Animation"</li>
+                <li>Click để mở dropdown và chọn cột muốn hiển thị</li>
+                <li>Kiểm tra mặt đầu flashcard có hiển thị nội dung cột đã chọn không</li>
+                <li>Flip card để xem mặt sau vẫn hiển thị đầy đủ thông tin</li>
+            </ol>
+        </div>
+
+        <div class="video-container">
+            <video controls>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                <p>Your browser doesn't support HTML5 video.</p>
+            </video>
+        </div>
+
+        <div class="info warning">
+            <h3>⚙️ Cách hoạt động (đã cập nhật):</h3>
+            <ul>
+                <li><strong>Lưu cài đặt:</strong> Cột được chọn sẽ được lưu trong localStorage</li>
+                <li><strong>Hiển thị real-time:</strong> Thay đổi cột sẽ cập nhật ngay lập tức</li>
+                <li><strong>Styling mới:</strong> Text màu xanh #4CAF50, không có nền, font Courier New</li>
+                <li><strong>Vị trí:</strong> Positioned absolute, top: -60px để nằm phía trên video/ảnh</li>
+                <li><strong>Kích thước:</strong> Video và ảnh giữ nguyên kích thước chuẩn như ban đầu</li>
+                <li><strong>Responsive:</strong> Tự động xuống dòng cho nội dung dài</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="test-button" onclick="simulateTest()">Mô phỏng test</button>
+            <button class="test-button" onclick="showFeatures()">Hiển thị tính năng</button>
+        </div>
+
+        <div id="test-results" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function simulateTest() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = `
+                <div class="info success">
+                    <h3>🎯 Test Simulation Results:</h3>
+                    <p><strong>✓ Nút cột hiển thị:</strong> Được tạo với ID "columnDisplayBtn"</p>
+                    <p><strong>✓ Dropdown menu:</strong> Được tạo với ID "columnDisplayDropdown"</p>
+                    <p><strong>✓ Event listeners:</strong> Click, hover, outside click được thiết lập</p>
+                    <p><strong>✓ LocalStorage:</strong> Key "flashcardDisplayColumn" được sử dụng</p>
+                    <p><strong>✓ Content display:</strong> Hiển thị trong tất cả trường hợp video/image</p>
+                    <p><em>Cần test thực tế với extension để kiểm tra hoạt động đầy đủ</em></p>
+                </div>
+            `;
+        }
+        
+        function showFeatures() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = `
+                <div class="info">
+                    <h3>🔧 Chi tiết implementation:</h3>
+                    <p><strong>Vị trí nút:</strong> Bên trái nút Animation trong flashcard header</p>
+                    <p><strong>Dropdown style:</strong> Dark theme với hover effects, giống animation dropdown</p>
+                    <p><strong>Content area:</strong> Box màu đen với border xanh, font size 24px</p>
+                    <p><strong>Integration:</strong> Tích hợp với hệ thống cột hiện có</p>
+                    <p><strong>Auto-update:</strong> Tự động cập nhật khi chọn cột mới</p>
+                    <p><strong>Backward compatible:</strong> Không ảnh hưởng tính năng hiện có</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

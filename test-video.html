@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Video Frame Capture</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .controls {
+            margin-top: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        .subtitle-demo {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 5px;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Test Video Frame Capture</h1>
+        
+        <div class="info">
+            <h3>Hướng dẫn test:</h3>
+            <ol>
+                <li>Tải extension CheemsUbs vào Chrome</li>
+                <li>Mở popup extension và tải subtitle</li>
+                <li>Phát video bên dưới</li>
+                <li>Mở note sheet và thêm vocabulary</li>
+                <li>Nhấn nút 🎬 để chụp video frame</li>
+                <li>Mở flashcard để kiểm tra ảnh có hiển thị không</li>
+            </ol>
+        </div>
+        
+        <video controls>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="controls">
+            <button onclick="playVideo()">▶️ Play</button>
+            <button onclick="pauseVideo()">⏸️ Pause</button>
+            <button onclick="setTime(30)">Jump to 30s</button>
+            <button onclick="setTime(60)">Jump to 60s</button>
+            <button onclick="setTime(90)">Jump to 90s</button>
+        </div>
+        
+        <div class="subtitle-demo">
+            <h3>Demo Subtitle Text (for testing):</h3>
+            <p><strong>30s:</strong> "Hello world, this is a test subtitle"</p>
+            <p><strong>60s:</strong> "Video frame capture feature testing"</p>
+            <p><strong>90s:</strong> "Extension functionality verification"</p>
+        </div>
+        
+        <div class="info">
+            <h3>Expected behavior:</h3>
+            <ul>
+                <li>✅ Video frame capture should work without screen selection</li>
+                <li>✅ Captured image should be saved to Downloads folder</li>
+                <li>✅ Image should display in flashcard when no audio available</li>
+                <li>✅ Filename should include video timestamp</li>
+                <li>✅ No UI overlays should appear in captured frame</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        const video = document.querySelector('video');
+        
+        function playVideo() {
+            video.play();
+        }
+        
+        function pauseVideo() {
+            video.pause();
+        }
+        
+        function setTime(seconds) {
+            video.currentTime = seconds;
+        }
+        
+        // Log video events for debugging
+        video.addEventListener('loadedmetadata', () => {
+            console.log('Video loaded:', {
+                duration: video.duration,
+                videoWidth: video.videoWidth,
+                videoHeight: video.videoHeight
+            });
+        });
+        
+        video.addEventListener('timeupdate', () => {
+            const currentTime = Math.floor(video.currentTime);
+            if (currentTime % 10 === 0) { // Log every 10 seconds
+                console.log('Video time:', currentTime + 's');
+            }
+        });
+        
+        // Test video frame capture manually
+        function testVideoCapture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || video.offsetWidth;
+            canvas.height = video.videoHeight || video.offsetHeight;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const dataURL = canvas.toDataURL('image/jpeg', 0.9);
+            console.log('Test capture result:', {
+                width: canvas.width,
+                height: canvas.height,
+                dataURL: dataURL.substring(0, 50) + '...'
+            });
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = 'test-capture.jpg';
+            link.href = dataURL;
+            link.click();
+        }
+        
+        // Add test button
+        const testButton = document.createElement('button');
+        testButton.textContent = '🧪 Test Manual Capture';
+        testButton.onclick = testVideoCapture;
+        document.querySelector('.controls').appendChild(testButton);
+    </script>
+</body>
+</html>

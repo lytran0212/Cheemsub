@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocabulary Sheet - Cheemsubs Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .instructions {
+            background: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        video {
+            border: 2px solid #555;
+            border-radius: 8px;
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+        .status {
+            background: #2196F3;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            display: none;
+        }
+        .error {
+            background: #f44336;
+        }
+        .success {
+            background: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Vocabulary Sheet - Cheemsubs Extension</h1>
+        
+        <div class="instructions">
+            <h2>📋 Hướng dẫn test:</h2>
+            <ol>
+                <li>Đảm bảo Chrome extension Cheemsubs đã được load</li>
+                <li>Chơi video bên dưới</li>
+                <li>Click button "Test Vocabulary Sheet" để mở bảng từ vựng</li>
+                <li>Thử nhập dữ liệu vào các ô trong bảng</li>
+                <li>Kiểm tra xem có thể typing bình thường không</li>
+                <li>Test các chức năng copy, delete, add row</li>
+            </ol>
+        </div>
+
+        <div>
+            <button class="test-button" onclick="testVocabularySheet()">🔬 Test Vocabulary Sheet</button>
+            <button class="test-button" onclick="addTestData()">➕ Add Test Data</button>
+            <button class="test-button" onclick="clearTestData()">🗑️ Clear Test Data</button>
+            <button class="test-button" onclick="checkInputFunctionality()">✅ Check Input Functionality</button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <h2>🎥 Test Video</h2>
+        <video id="testVideo" controls width="800" height="450">
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <h2>📝 Test Results</h2>
+        <div id="testResults" style="background: #333; padding: 15px; border-radius: 8px; margin-top: 20px;">
+            <p>Test results sẽ hiện ở đây...</p>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+            
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 3000);
+        }
+
+        function logResult(message, success = true) {
+            const results = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            const icon = success ? '✅' : '❌';
+            results.innerHTML += `<p>${icon} [${timestamp}] ${message}</p>`;
+        }
+
+        function testVocabularySheet() {
+            showStatus('Đang test vocabulary sheet...', 'info');
+            
+            try {
+                // Check if extension loaded
+                if (typeof window.openNoteSheet === 'function') {
+                    window.openNoteSheet();
+                    logResult('Extension loaded và vocabulary sheet opened thành công');
+                    showStatus('Vocabulary sheet đã mở! Kiểm tra input functionality.', 'success');
+                } else {
+                    logResult('Extension chưa được load hoặc function openNoteSheet không tồn tại', false);
+                    showStatus('Lỗi: Extension chưa được load đúng cách', 'error');
+                }
+            } catch (error) {
+                logResult(`Lỗi khi mở vocabulary sheet: ${error.message}`, false);
+                showStatus('Lỗi khi test vocabulary sheet', 'error');
+            }
+        }
+
+        function addTestData() {
+            showStatus('Đang thêm test data...', 'info');
+            
+            try {
+                if (typeof window.addVocabularyNote === 'function') {
+                    window.addVocabularyNote('こんにちは', 'xin chào', 'konnichiwa');
+                    window.addVocabularyNote('ありがとう', 'cảm ơn', 'arigatou');
+                    window.addVocabularyNote('さようなら', 'tạm biệt', 'sayounara');
+                    
+                    // Trigger re-render if available
+                    if (typeof window.renderNoteTable === 'function') {
+                        window.renderNoteTable();
+                    }
+                    
+                    logResult('Đã thêm 3 test vocabulary entries');
+                    showStatus('Test data đã được thêm thành công', 'success');
+                } else {
+                    logResult('Function addVocabularyNote không tồn tại', false);
+                    showStatus('Lỗi: Không thể thêm test data', 'error');
+                }
+            } catch (error) {
+                logResult(`Lỗi khi thêm test data: ${error.message}`, false);
+                showStatus('Lỗi khi thêm test data', 'error');
+            }
+        }
+
+        function clearTestData() {
+            showStatus('Đang xóa test data...', 'info');
+            
+            try {
+                localStorage.removeItem('vocabularyNotes');
+                
+                // Trigger re-render if available
+                if (typeof window.renderNoteTable === 'function') {
+                    window.renderNoteTable();
+                }
+                
+                logResult('Đã xóa tất cả vocabulary data');
+                showStatus('Test data đã được xóa', 'success');
+            } catch (error) {
+                logResult(`Lỗi khi xóa test data: ${error.message}`, false);
+                showStatus('Lỗi khi xóa test data', 'error');
+            }
+        }
+
+        function checkInputFunctionality() {
+            showStatus('Đang kiểm tra input functionality...', 'info');
+            
+            setTimeout(() => {
+                try {
+                    const textareas = document.querySelectorAll('#noteTable textarea[data-note-id]');
+                    const noteSheet = document.getElementById('noteSheet');
+                    
+                    let results = [];
+                    
+                    if (noteSheet) {
+                        results.push(`✅ Note sheet element tồn tại`);
+                        results.push(`✅ Note sheet visibility: ${noteSheet.style.display !== 'none' ? 'visible' : 'hidden'}`);
+                    } else {
+                        results.push(`❌ Note sheet element không tồn tại`);
+                    }
+                    
+                    if (textareas.length > 0) {
+                        results.push(`✅ Tìm thấy ${textareas.length} textarea elements`);
+                        
+                        // Test first textarea
+                        const firstTextarea = textareas[0];
+                        results.push(`✅ First textarea attributes: data-note-id="${firstTextarea.dataset.noteId}", data-field="${firstTextarea.dataset.field}"`);
+                        results.push(`✅ First textarea focusable: ${firstTextarea.tabIndex >= 0 ? 'yes' : 'no'}`);
+                        results.push(`✅ First textarea disabled: ${firstTextarea.disabled ? 'yes' : 'no'}`);
+                        results.push(`✅ First textarea pointer-events: ${window.getComputedStyle(firstTextarea).pointerEvents}`);
+                        results.push(`✅ First textarea z-index: ${window.getComputedStyle(firstTextarea).zIndex}`);
+                        
+                        // Test focus and input
+                        firstTextarea.focus();
+                        results.push(`✅ Focus test completed`);
+                        
+                        // Test typing simulation
+                        firstTextarea.value = 'Test input ' + new Date().getTime();
+                        firstTextarea.dispatchEvent(new Event('input', { bubbles: true }));
+                        results.push(`✅ Input simulation test completed`);
+                        
+                        // Test drag prevention
+                        const noteSheetRect = noteSheet.getBoundingClientRect();
+                        const textareaRect = firstTextarea.getBoundingClientRect();
+                        results.push(`✅ Textarea position relative to noteSheet: x=${Math.round(textareaRect.left - noteSheetRect.left)}, y=${Math.round(textareaRect.top - noteSheetRect.top)}`);
+                        
+                    } else {
+                        results.push(`❌ Không tìm thấy textarea elements`);
+                    }
+                    
+                    // Check event handlers
+                    if (typeof window.handleTextareaInput === 'function') {
+                        results.push(`✅ handleTextareaInput function tồn tại`);
+                    } else {
+                        results.push(`❌ handleTextareaInput function không tồn tại`);
+                    }
+                    
+                    // Check drag functionality
+                    const header = noteSheet.querySelector('#noteSheetHeader');
+                    if (header) {
+                        results.push(`✅ Note sheet header found for dragging`);
+                    } else {
+                        results.push(`❌ Note sheet header không tìm thấy`);
+                    }
+                    
+                    logResult(`Input functionality check completed:`);
+                    results.forEach(result => logResult(result, result.includes('✅')));
+                    
+                    showStatus('Input functionality check hoàn thành', 'success');
+                    
+                } catch (error) {
+                    logResult(`Lỗi khi check input functionality: ${error.message}`, false);
+                    showStatus('Lỗi khi check input functionality', 'error');
+                }
+            }, 1000); // Wait 1 second for DOM to be ready
+        }
+
+        function testDirectInput() {
+            showStatus('Testing direct input on first textarea...', 'info');
+            
+            setTimeout(() => {
+                try {
+                    const firstTextarea = document.querySelector('#noteTable textarea[data-note-id]');
+                    
+                    if (firstTextarea) {
+                        // Test direct input
+                        firstTextarea.focus();
+                        firstTextarea.value = 'Direct input test: ' + new Date().toLocaleTimeString();
+                        
+                        // Trigger events manually
+                        firstTextarea.dispatchEvent(new Event('input', { bubbles: true }));
+                        firstTextarea.dispatchEvent(new Event('change', { bubbles: true }));
+                        
+                        logResult('✅ Direct input test completed on first textarea');
+                        showStatus('Direct input test thành công', 'success');
+                        
+                        // Check if value was saved
+                        setTimeout(() => {
+                            if (firstTextarea.value.includes('Direct input test')) {
+                                logResult('✅ Textarea value retained after input test');
+                            } else {
+                                logResult('❌ Textarea value not retained', false);
+                            }
+                        }, 500);
+                        
+                    } else {
+                        logResult('❌ Không tìm thấy textarea để test', false);
+                        showStatus('Lỗi: Không tìm thấy textarea', 'error');
+                    }
+                    
+                } catch (error) {
+                    logResult(`Lỗi khi test direct input: ${error.message}`, false);
+                    showStatus('Lỗi khi test direct input', 'error');
+                }
+            }, 500);
+        }
+
+        // Auto-start tests when page loads
+        window.addEventListener('load', () => {
+            logResult('Test page loaded successfully');
+            logResult('Sẵn sàng để test Cheemsubs Extension vocabulary sheet functionality');
+        });
+
+        // Listen for extension injection
+        let checkCount = 0;
+        const checkExtension = setInterval(() => {
+            checkCount++;
+            if (typeof window.openNoteSheet === 'function') {
+                logResult('✅ Cheemsubs Extension detected và loaded successfully');
+                clearInterval(checkExtension);
+            } else if (checkCount > 10) {
+                logResult('❌ Cheemsubs Extension không được detect sau 10 giây', false);
+                clearInterval(checkExtension);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

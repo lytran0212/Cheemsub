@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Cheemsubs</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Cheemsubs</h1>
+            <p>Play SRT subtitles on any video with advanced controls</p>
+        </div>
+        
+        <div class="upload-section">
+            <div class="file-input-container">
+                <input type="file" id="srtFile" accept=".srt,.txt,.html" multiple>
+                <label for="srtFile" class="file-label">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Choose SRT files or drag & drop
+                </label>
+            </div>
+            
+            <div class="info-section">
+                <p>📹 Navigate to any video page</p>
+                <p>📂 Upload your SRT subtitle file</p>
+                <p>🎬 Subtitles will appear on the video</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="loadBtn" class="btn-primary" disabled>Load Subtitles</button>
+            <button id="clearBtn" class="btn-secondary">Clear All</button>
+        </div>
+        
+        <div class="status" id="status"></div>
+        
+        <div class="features">
+            <h3>Features:</h3>
+            <ul>
+                <li>🎛️ Advanced playback controls</li>
+                <li>⚙️ Font, size, and color customization</li>
+                <li>🔁 Loop sections for learning</li>
+                <li>⏰ Sync timing adjustment</li>
+                <li>🎨 Outline and opacity settings</li>
+                <li>💾 Save your preferences</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Audio Button Disabled Fix - CheemsUbs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+        h1 {
+            color: #64b5f6;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .fix-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #333;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        .problem-section {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+            margin: 20px 0;
+        }
+        .code-snippet {
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .status-fixed { background: #4caf50; }
+        .status-broken { background: #f44336; }
+        .status-info { background: #2196f3; }
+        .test-steps {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid #555;
+        }
+        .button-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 5px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn-grey {
+            background: #666;
+            opacity: 0.5;
+            color: #ccc;
+        }
+        .btn-green {
+            background: #4caf50;
+            opacity: 1;
+            color: white;
+        }
+        .btn-blue {
+            background: #2196f3;
+            opacity: 1;
+            color: white;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Audio Button Disabled Fix</h1>
+        
+        <div class="problem-section">
+            <h3>❌ Vấn đề đã phát hiện</h3>
+            <p>Audio button chuyển màu xanh lá (ready to save) nhưng bị mờ và không click được do thuộc tính <code>disabled</code> và <code>opacity</code> từ trạng thái trước.</p>
+            
+            <div class="status-indicator">
+                <div class="status-dot status-broken"></div>
+                <span>Button màu xanh nhưng <code>disabled=true</code> và <code>opacity=0.5</code></span>
+            </div>
+        </div>
+
+        <div class="fix-section">
+            <h3>✅ Giải pháp đã implement</h3>
+            <p>Thêm logic reset <code>disabled</code> và <code>opacity</code> trong function <code>updateAudioButtonForNote()</code> cho tất cả trạng thái active.</p>
+            
+            <div class="code-snippet">
+// FIX APPLIED: Reset disabled state and opacity
+if (hasAudio) {
+    // Existing logic...
+    audioBtn.disabled = false;
+    audioBtn.style.opacity = '1';
+} else if (loopData || isLoopActive) {
+    // Existing logic...
+    audioBtn.disabled = false;
+    audioBtn.style.opacity = '1';
+} else {
+    // Only disabled state should have opacity 0.5
+    audioBtn.disabled = true;
+    audioBtn.style.opacity = '0.5';
+}
+            </div>
+        </div>
+
+        <div class="fix-section">
+            <h3>🎯 Audio Button States (After Fix)</h3>
+            
+            <div class="test-steps">
+                <h4>State 1: No Loop (Disabled)</h4>
+                <div class="button-demo btn-grey">💾 Disabled</div>
+                <ul>
+                    <li><code>disabled = true</code></li>
+                    <li><code>opacity = 0.5</code></li>
+                    <li><code>background = #666</code></li>
+                    <li><code>onclick = null</code></li>
+                </ul>
+            </div>
+            
+            <div class="test-steps">
+                <h4>State 2: Loop Active, No Audio (Ready to Save)</h4>
+                <div class="button-demo btn-green">💾 Ready</div>
+                <ul>
+                    <li><code>disabled = false</code> ← FIXED</li>
+                    <li><code>opacity = 1</code> ← FIXED</li>
+                    <li><code>background = #4caf50</code></li>
+                    <li><code>onclick = saveAudioFromLoop</code></li>
+                </ul>
+            </div>
+            
+            <div class="test-steps">
+                <h4>State 3: Has Audio Data (Playable)</h4>
+                <div class="button-demo btn-blue">▶️ Play</div>
+                <ul>
+                    <li><code>disabled = false</code> ← FIXED</li>
+                    <li><code>opacity = 1</code> ← FIXED</li>
+                    <li><code>background = #2196f3</code></li>
+                    <li><code>onclick = playAudioFromData</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="fix-section">
+            <h3>🧪 Cách test fix</h3>
+            
+            <div class="test-steps">
+                <h4>Steps to verify:</h4>
+                <ol>
+                    <li>Mở video có CheemsUbs extension</li>
+                    <li>Thêm vocabulary word mới (audio button ban đầu xám)</li>
+                    <li>Bấm nút loop để set start point</li>
+                    <li>Bấm nút loop lần 2 để set end point</li>
+                    <li><strong>CHECK:</strong> Audio button chuyển xanh lá và CÓ THỂ click được</li>
+                    <li>Click audio button xanh lá để save</li>
+                    <li><strong>CHECK:</strong> Button chuyển xanh dương và vẫn click được để play</li>
+                </ol>
+            </div>
+            
+            <div class="test-steps">
+                <h4>Expected behaviors:</h4>
+                <div class="status-indicator">
+                    <div class="status-dot status-fixed"></div>
+                    <span>Button xanh lá có thể click để save audio</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-fixed"></div>
+                    <span>Button xanh dương có thể click để play audio</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-fixed"></div>
+                    <span>Button xám disabled khi không có loop</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fix-section">
+            <h3>⚡ Performance Impact</h3>
+            <p>Fix này không ảnh hưởng đến hiệu suất vì chỉ thêm 2 dòng code reset properties trong logic có sẵn.</p>
+            
+            <div class="test-steps">
+                <ul>
+                    <li>Không có thêm function calls</li>
+                    <li>Không có thêm DOM queries</li>
+                    <li>Chỉ set 2 properties trong flow hiện tại</li>
+                    <li>Tương thích với optimization đã có</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

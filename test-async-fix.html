@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Async Functions Fix</title>
+</head>
+<body>
+    <h1>Test Async Vocabulary Functions</h1>
+    <div id="results"></div>
+
+    <script src="vocabulary-indexeddb.js"></script>
+    <script>
+        async function runTests() {
+            const results = document.getElementById('results');
+            
+            try {
+                results.innerHTML += '<p>Testing vocabulary functions...</p>';
+                
+                // Test save
+                const testData = [
+                    { id: 1, word: 'test', meaning: 'thử nghiệm', example: 'This is a test' },
+                    { id: 2, word: 'async', meaning: 'bất đồng bộ', example: 'Async function' }
+                ];
+                
+                results.innerHTML += '<p>1. Saving test data...</p>';
+                await window.saveVocabularyNotesToDB(testData);
+                results.innerHTML += '<p>✅ Save successful</p>';
+                
+                // Test load
+                results.innerHTML += '<p>2. Loading data...</p>';
+                const loaded = await window.loadVocabularyNotesFromDB();
+                results.innerHTML += `<p>✅ Loaded ${loaded.length} items</p>`;
+                
+                // Test display loaded data
+                results.innerHTML += '<p>3. Loaded data:</p>';
+                loaded.forEach(item => {
+                    results.innerHTML += `<p>- ${item.word}: ${item.meaning}</p>`;
+                });
+                
+                // Test clear
+                results.innerHTML += '<p>4. Clearing data...</p>';
+                await window.saveVocabularyNotesToDB([]);
+                results.innerHTML += '<p>✅ Clear successful</p>';
+                
+                // Verify clear
+                const afterClear = await window.loadVocabularyNotesFromDB();
+                results.innerHTML += `<p>✅ After clear: ${afterClear.length} items</p>`;
+                
+                results.innerHTML += '<h2 style="color: green;">All tests passed! 🎉</h2>';
+                
+            } catch (error) {
+                results.innerHTML += `<h2 style="color: red;">Test failed: ${error.message}</h2>`;
+                console.error('Test error:', error);
+            }
+        }
+        
+        // Run tests when page loads
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>

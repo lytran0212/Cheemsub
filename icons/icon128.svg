@@ -1,0 +1,45 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Outer border -->
+    <rect width="128" height="128" fill="#4a3c20"/>
+    <rect x="8" y="8" width="112" height="112" fill="#8b6f3d"/>
+    <rect x="16" y="16" width="96" height="96" fill="#2d2416"/>
+    
+    <!-- Green background (left side) -->
+    <rect x="24" y="24" width="24" height="80" fill="#9acd32"/>
+    <rect x="48" y="24" width="8" height="80" fill="#7fb800"/>
+    
+    <!-- Character base -->
+    <rect x="56" y="24" width="48" height="80" fill="#f4a460"/>
+    <rect x="64" y="32" width="32" height="64" fill="#daa520"/>
+    
+    <!-- Hair/top -->
+    <rect x="64" y="24" width="32" height="8" fill="#8b4513"/>
+    <rect x="56" y="32" width="8" height="8" fill="#8b4513"/>
+    <rect x="96" y="32" width="8" height="8" fill="#8b4513"/>
+    
+    <!-- Eyes -->
+    <rect x="72" y="40" width="8" height="8" fill="#000000"/>
+    <rect x="88" y="40" width="8" height="8" fill="#000000"/>
+    
+    <!-- Nose bridge -->
+    <rect x="80" y="48" width="8" height="8" fill="#cd853f"/>
+    
+    <!-- Mouth area -->
+    <rect x="72" y="56" width="16" height="8" fill="#8b4513"/>
+    <rect x="64" y="64" width="32" height="8" fill="#000000"/>
+    
+    <!-- Beard/chin -->
+    <rect x="72" y="72" width="16" height="16" fill="#8b4513"/>
+    <rect x="64" y="80" width="8" height="8" fill="#8b4513"/>
+    <rect x="88" y="80" width="8" height="8" fill="#8b4513"/>
+    
+    <!-- Face shading -->
+    <rect x="64" y="48" width="8" height="8" fill="#cd853f"/>
+    <rect x="88" y="48" width="8" height="8" fill="#cd853f"/>
+    
+    <!-- Additional chin detail -->
+    <rect x="80" y="88" width="8" height="8" fill="#f5deb3"/>
+    
+    <!-- Mustache detail -->
+    <rect x="76" y="52" width="16" height="4" fill="#8b4513"/>
+</svg>

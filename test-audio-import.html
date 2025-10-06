@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Audio Import - Cheemsubs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .code-block {
+            background: #f8f8f8;
+            padding: 10px;
+            font-family: monospace;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        video {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Audio Import Functionality</h1>
+        
+        <div class="test-section">
+            <h3>📋 Test Steps</h3>
+            <ol>
+                <li>Kích hoạt Cheemsubs extension trên trang này</li>
+                <li>Mở vocabulary sheet bằng cách click icon extension</li>
+                <li>Import file CSV mẫu có sẵn (test-excel-import.csv)</li>
+                <li>Kiểm tra cột Audio có hiển thị 2 nút không</li>
+                <li>Click nút ▶️ để test phát audio timestamp</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>🎥 Test Video</h3>
+            <video controls id="testVideo">
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+            <p><strong>Video Duration:</strong> ~596 seconds (9m 56s)</p>
+        </div>
+
+        <div class="test-section">
+            <h3>📄 Sample CSV Content</h3>
+            <div class="code-block">
+Vocabulary,Definition,Audio,Context
+Hello,Xin chào,10.5:15.2 + https://youtube.com/watch?v=abc123,Basic greeting
+Goodbye,Tạm biệt,25.0-30.5 + https://youtube.com/watch?v=def456,Farewell expression
+Thank you,Cảm ơn,45.2:50.8,Polite expression
+How are you,Bạn khỏe không,60.0-65.5 + https://youtube.com/watch?v=ghi789,Common question
+Nice to meet you,Rất vui được gặp bạn,80.1:85.3,First meeting
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Expected Results</h3>
+            <ul>
+                <li><strong>Row 1 (Hello):</strong> Nút ▶️ cam (video khác) + nút 🎬 tím</li>
+                <li><strong>Row 2 (Goodbye):</strong> Nút ▶️ cam (video khác) + nút 🎬 tím</li>
+                <li><strong>Row 3 (Thank you):</strong> Nút ▶️ xanh (video hiện tại, 45.2-50.8s) + nút 🎬 tím</li>
+                <li><strong>Row 4 (How are you):</strong> Nút ▶️ xanh (video hiện tại, 60.0-65.5s) + nút 🎬 tím</li>
+                <li><strong>Row 5 (Nice to meet you):</strong> Nút ▶️ xanh (video hiện tại, 80.1-85.3s) + nút 🎬 tím</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Manual Tests</h3>
+            <button class="button" onclick="testVideoSeek(45.2)">Jump to 45.2s (Thank you)</button>
+            <button class="button" onclick="testVideoSeek(60.0)">Jump to 60.0s (How are you)</button>
+            <button class="button" onclick="testVideoSeek(80.1)">Jump to 85.3s (Nice to meet you)</button>
+            <button class="button" onclick="checkCurrentTime()">Check Current Time</button>
+        </div>
+
+        <div id="status" class="status info">
+            Ready for testing. Load the Cheemsubs extension and import the CSV file.
+        </div>
+
+        <div class="test-section">
+            <h3>🐛 Debug Info</h3>
+            <div id="debugInfo" style="font-family: monospace; font-size: 12px;"></div>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.textContent = message;
+        }
+
+        function updateDebug(info) {
+            const debug = document.getElementById('debugInfo');
+            debug.innerHTML += new Date().toLocaleTimeString() + ': ' + info + '<br>';
+        }
+
+        function testVideoSeek(time) {
+            const video = document.getElementById('testVideo');
+            video.currentTime = time;
+            video.play();
+            updateStatus(`Video jumped to ${time}s and playing`, 'success');
+            updateDebug(`Manual seek to ${time}s`);
+        }
+
+        function checkCurrentTime() {
+            const video = document.getElementById('testVideo');
+            const time = video.currentTime.toFixed(1);
+            updateStatus(`Current video time: ${time}s`, 'info');
+            updateDebug(`Current time: ${time}s, paused: ${video.paused}`);
+        }
+
+        // Auto-update current time
+        setInterval(() => {
+            const video = document.getElementById('testVideo');
+            if (video && !video.paused) {
+                const time = video.currentTime.toFixed(1);
+                document.title = `Test Audio Import - ${time}s`;
+            }
+        }, 1000);
+
+        // Log when Cheemsubs extension loads
+        window.addEventListener('load', () => {
+            updateDebug('Page loaded, waiting for Cheemsubs extension...');
+            
+            // Check for extension every 2 seconds
+            const checkExtension = setInterval(() => {
+                if (window.vocabularyNotes || document.querySelector('[id*="noteSheet"]')) {
+                    updateStatus('✅ Cheemsubs extension detected!', 'success');
+                    updateDebug('Cheemsubs extension found');
+                    clearInterval(checkExtension);
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

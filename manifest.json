@@ -1,0 +1,55 @@
+{
+    "manifest_version": 3,
+    "name": "Cheemsubs",
+    "version": "1.0",
+    "description": "Play SRT subtitles on any video with advanced controls",
+    "permissions": [
+        "activeTab",
+        "storage",
+        "tabs",
+        "desktopCapture",
+        "scripting",
+        "background"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "content.js",
+                "stickers/*.png",
+                "icons/*.png",
+                "time/*.png"
+            ],
+            "matches": ["<all_urls>"]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["vocabulary-indexeddb.js", "content.js"]
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Cheemsubs",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'",
+        "content_scripts": "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; object-src 'self'"
+    }
+}

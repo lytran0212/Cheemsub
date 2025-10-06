@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Custom Shortcuts - Cheemsubs Extension</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .instructions {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .shortcut-list {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .shortcut-item:last-child {
+            border-bottom: none;
+        }
+        .key {
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Test Custom Shortcuts - Cheemsubs Extension</h1>
+    
+    <div class="instructions">
+        <h2>📋 Hướng dẫn test Custom Shortcuts</h2>
+        <ol>
+            <li>Cài đặt extension Cheemsubs trong Chrome</li>
+            <li>Tải một file SRT bất kỳ qua popup extension</li>
+            <li>Phát video bên dưới</li>
+            <li>Nhấn nút <strong>⌨️</strong> trên thanh điều khiển ngang để mở bảng cài đặt shortcut</li>
+            <li>Thử thay đổi phím tắt và test các chức năng</li>
+        </ol>
+    </div>
+
+    <div class="shortcut-list">
+        <h3>🔧 Shortcuts mặc định:</h3>
+        <div class="shortcut-item">
+            <span>👁️ Ẩn/Hiện phụ đề</span>
+            <span class="key">V</span>
+        </div>
+        <div class="shortcut-item">
+            <span>⏸️ Phát/Tạm dừng</span>
+            <span class="key">Space</span>
+        </div>
+        <div class="shortcut-item">
+            <span>⏮️ Phụ đề trước</span>
+            <span class="key">←</span>
+        </div>
+        <div class="shortcut-item">
+            <span>⏭️ Phụ đề tiếp theo</span>
+            <span class="key">→</span>
+        </div>
+        <div class="shortcut-item">
+            <span>↩️ Lùi 3 giây</span>
+            <span class="key">↓</span>
+        </div>
+        <div class="shortcut-item">
+            <span>🔁 Lặp đoạn</span>
+            <span class="key">L</span>
+        </div>
+        <div class="shortcut-item">
+            <span>📋 Sao chép phụ đề</span>
+            <span class="key">C</span>
+        </div>
+        <div class="shortcut-item">
+            <span>🙌 Video lên trên</span>
+            <span class="key">F</span>
+        </div>
+        <div class="shortcut-item">
+            <span>📝 Mở ghi chú</span>
+            <span class="key">N</span>
+        </div>
+        <div class="shortcut-item">
+            <span>📚 Mở cache</span>
+            <span class="key">H</span>
+        </div>
+        <div class="shortcut-item">
+            <span>⬆️ Di chuyển lên</span>
+            <span class="key">↑</span>
+        </div>
+        <div class="shortcut-item">
+            <span>⚙️ Mở cài đặt</span>
+            <span class="key">S</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>🎥 Video test</h3>
+        <video controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            Trình duyệt không hỗ trợ video.
+        </video>
+    </div>
+
+    <div class="warning">
+        <h3>⚠️ Lưu ý khi test:</h3>
+        <ul>
+            <li>Chỉ có thể thay đổi shortcut khi đang xem video có phụ đề</li>
+            <li>Các phím đặc biệt như Space, Arrow keys sẽ hiện tên đầy đủ</li>
+            <li>Hệ thống sẽ phát hiện phím trùng lặp và báo lỗi</li>
+            <li>Shortcuts chỉ hoạt động khi không focus vào input field</li>
+            <li>Nhấn ESC để đóng bảng cài đặt shortcut</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h3>🧪 Các bước test chi tiết:</h3>
+        <ol>
+            <li><strong>Test mở bảng cài đặt:</strong> Nhấn nút ⌨️ trên thanh điều khiển</li>
+            <li><strong>Test thay đổi shortcut:</strong> Click vào ô input và nhấn phím mới</li>
+            <li><strong>Test conflict detection:</strong> Thử gán cùng phím cho 2 chức năng khác nhau</li>
+            <li><strong>Test lưu cài đặt:</strong> Nhấn "💾 Lưu cài đặt" và test phím mới</li>
+            <li><strong>Test reset:</strong> Nhấn "🔄 Reset" để về mặc định</li>
+            <li><strong>Test với các loại phím:</strong> Thử phím thường (a, b, c) và phím đặc biệt (F1, Enter, etc.)</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>✅ Checklist test:</h3>
+        <ul>
+            <li>□ Nút ⌨️ xuất hiện trên thanh điều khiển ngang</li>
+            <li>□ Bảng cài đặt mở được khi click nút</li>
+            <li>□ Có thể thay đổi phím tắt bằng cách click vào ô input</li>
+            <li>□ Phát hiện và báo lỗi khi gán phím trùng lặp</li>
+            <li>□ Lưu cài đặt thành công và hiển thị thông báo</li>
+            <li>□ Reset về mặc định hoạt động</li>
+            <li>□ Shortcuts mới hoạt động sau khi lưu</li>
+            <li>□ ESC đóng được bảng cài đặt</li>
+            <li>□ Shortcuts không hoạt động khi đang gõ text</li>
+        </ul>
+    </div>
+</body>
+</html>

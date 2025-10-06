@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Test IndexedDB Fix - CheemsUbs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f4f8;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            background: #f8f9fa;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .warning {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        button.success {
+            background: #28a745;
+        }
+        button.warning {
+            background: #ffc107;
+            color: #000;
+        }
+        .result {
+            background: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            max-height: 300px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ CheemsUbs IndexedDB Fix Test</h1>
+        
+        <div class="section success">
+            <h3>✅ Đã khắc phục:</h3>
+            <ul>
+                <li>Lỗi "quota exceeded" khi chụp màn hình</li>
+                <li>Vocabulary notes (>10MB) giờ lưu trong IndexedDB</li>
+                <li>localStorage còn lại vẫn hoạt động bình thường</li>
+                <li>Tự động migration từ localStorage sang IndexedDB</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>🔧 Test Functions:</h3>
+            <button onclick="testStorageStatus()">Check Storage Status</button>
+            <button onclick="testVocabularyOperations()">Test Vocabulary Functions</button>
+            <button onclick="testMigration()" class="warning">Test Migration</button>
+            <button onclick="clearAllData()" class="error">Clear Data</button>
+        </div>
+
+        <div class="section">
+            <h3>📊 Results:</h3>
+            <div id="results" class="result">Nhấn button để bắt đầu test...</div>
+        </div>
+
+        <div class="section warning">
+            <h3>⚠️ Hướng dẫn:</h3>
+            <ol>
+                <li>Tải extension CheemsUbs đã được cập nhật (có thêm vocabulary-indexeddb.js)</li>
+                <li>Reload trang web và extension</li>
+                <li>Chạy các test trên để verify hoạt động</li>
+                <li>Test chụp màn hình trên video để đảm bảo không còn lỗi quota</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const results = document.getElementById('results');
+            const timestamp = new Date().toLocaleTimeString();
+            results.textContent += `[${timestamp}] ${message}\n`;
+            results.scrollTop = results.scrollHeight;
+        }
+
+        async function testStorageStatus() {
+            log('🔍 Checking storage status...');
+            
+            try {
+                // Check if IndexedDB is available
+                if (!window.indexedDB) {
+                    log('❌ IndexedDB not available');
+                    return;
+                }
+                log('✅ IndexedDB available');
+
+                // Check localStorage usage
+                let localStorageSize = 0;
+                for (let key in localStorage) {
+                    if (localStorage.hasOwnProperty(key)) {
+                        localStorageSize += localStorage[key].length;
+                    }
+                }
+                log(`📊 localStorage usage: ${(localStorageSize / 1024).toFixed(2)} KB`);
+
+                // Check if extension functions are loaded
+                if (typeof window.loadVocabularyNotesFromDB === 'function') {
+                    log('✅ Extension vocabulary functions loaded');
+                } else {
+                    log('❌ Extension vocabulary functions not loaded');
+                }
+
+                // Test IndexedDB connection
+                const dbTest = await new Promise((resolve, reject) => {
+                    const request = indexedDB.open('CheemsUbsVocabulary', 1);
+                    request.onerror = () => reject(request.error);
+                    request.onsuccess = () => resolve(request.result);
+                });
+                log('✅ IndexedDB connection successful');
+
+            } catch (error) {
+                log(`❌ Storage status error: ${error.message}`);
+            }
+        }
+
+        async function testVocabularyOperations() {
+            log('🧪 Testing vocabulary operations...');
+            
+            try {
+                // Check if extension functions exist
+                if (!window.saveVocabularyNotesToDB || !window.loadVocabularyNotesFromDB) {
+                    log('❌ Extension vocabulary functions not available');
+                    log('   Hãy đảm bảo extension đã được cài và reload trang');
+                    return;
+                }
+
+                // Test save function
+                const testNotes = [
+                    { id: 1, word: 'test', meaning: 'thử nghiệm' },
+                    { id: 2, word: 'vocabulary', meaning: 'từ vựng' },
+                    { id: 3, word: 'indexeddb', meaning: 'cơ sở dữ liệu trình duyệt' }
+                ];
+
+                log('💾 Saving test vocabulary notes...');
+                const saveSuccess = await window.saveVocabularyNotesToDB(testNotes);
+                
+                if (saveSuccess) {
+                    log('✅ Save successful');
+                    
+                    // Test load function
+                    log('📖 Loading vocabulary notes...');
+                    const loadedNotes = await window.loadVocabularyNotesFromDB();
+                    
+                    if (Array.isArray(loadedNotes) && loadedNotes.length === testNotes.length) {
+                        log(`✅ Load successful: ${loadedNotes.length} notes loaded`);
+                        log(`📝 Sample note: ${loadedNotes[0].word} = ${loadedNotes[0].meaning}`);
+                    } else {
+                        log(`❌ Load failed: expected ${testNotes.length}, got ${loadedNotes.length}`);
+                    }
+                } else {
+                    log('❌ Save failed');
+                }
+
+            } catch (error) {
+                log(`❌ Vocabulary test error: ${error.message}`);
+            }
+        }
+
+        async function testMigration() {
+            log('🔄 Testing migration from localStorage...');
+            
+            try {
+                // Add some test data to localStorage
+                const oldNotes = [
+                    { id: 1, word: 'migration', meaning: 'chuyển đổi' },
+                    { id: 2, word: 'localStorage', meaning: 'lưu trữ cục bộ' }
+                ];
+                
+                localStorage.setItem('vocabularyNotes', JSON.stringify(oldNotes));
+                log('📝 Added test data to localStorage');
+                
+                // Run migration
+                if (typeof window.migrateVocabularyFromLocalStorage === 'function') {
+                    log('🔄 Running migration...');
+                    const migrationSuccess = await window.migrateVocabularyFromLocalStorage();
+                    
+                    if (migrationSuccess) {
+                        log('✅ Migration completed successfully');
+                        
+                        // Verify localStorage is cleared
+                        const remaining = localStorage.getItem('vocabularyNotes');
+                        if (!remaining) {
+                            log('✅ localStorage cleared after migration');
+                        } else {
+                            log('⚠️ localStorage still contains data');
+                        }
+                        
+                        // Verify IndexedDB has data
+                        const migratedNotes = await window.loadVocabularyNotesFromDB();
+                        log(`📊 IndexedDB now has: ${migratedNotes.length} notes`);
+                    } else {
+                        log('❌ Migration failed');
+                    }
+                } else {
+                    log('❌ Migration function not available');
+                }
+
+            } catch (error) {
+                log(`❌ Migration test error: ${error.message}`);
+            }
+        }
+
+        async function clearAllData() {
+            if (!confirm('⚠️ Xóa tất cả test data?')) return;
+            
+            log('🗑️ Clearing all test data...');
+            
+            try {
+                // Clear localStorage
+                localStorage.removeItem('vocabularyNotes');
+                log('✅ Cleared localStorage');
+                
+                // Clear IndexedDB
+                if (window.saveVocabularyNotesToDB) {
+                    await window.saveVocabularyNotesToDB([]);
+                    log('✅ Cleared IndexedDB');
+                }
+                
+                log('🎉 All test data cleared');
+            } catch (error) {
+                log(`❌ Clear data error: ${error.message}`);
+            }
+        }
+
+        // Auto-run status check when page loads
+        window.addEventListener('load', () => {
+            setTimeout(testStorageStatus, 1000);
+            
+            log('🚀 CheemsUbs IndexedDB Fix Test Page loaded');
+            log('📋 Instructions:');
+            log('   1. Install updated CheemsUbs extension');  
+            log('   2. Reload this page');
+            log('   3. Run tests to verify functionality');
+            log('   4. Test screenshot feature on videos');
+            log('');
+        });
+    </script>
+</body>
+</html>

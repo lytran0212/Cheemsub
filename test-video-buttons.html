@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Video Button Cross-Website Support</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+        .test-button {
+            margin: 5px;
+            padding: 8px 16px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-button:hover {
+            background: #1976d2;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #333;
+            border-radius: 4px;
+            white-space: pre-wrap;
+        }
+        .video-test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .video-test-table th, .video-test-table td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: left;
+        }
+        .video-test-table th {
+            background: #333;
+        }
+        .log-area {
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            border-radius: 4px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎥 Test Video Button Cross-Website Support</h1>
+    
+    <div class="test-section">
+        <h2>1. Background Bridge Connection Test</h2>
+        <button class="test-button" onclick="testBackgroundConnection()">Test Background Bridge</button>
+        <div id="connectionResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Video Registry Check</h2>
+        <button class="test-button" onclick="testVideoRegistry()">Check Video Registry</button>
+        <div id="registryResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Mock Video Button Test</h2>
+        <p>Simulate video buttons for different scenarios:</p>
+        <table class="video-test-table">
+            <thead>
+                <tr>
+                    <th>Note ID</th>
+                    <th>Scenario</th>
+                    <th>Expected Color</th>
+                    <th>Button</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>test-local-1</td>
+                    <td>Local Video</td>
+                    <td>Blue (#2196f3)</td>
+                    <td id="button-local"></td>
+                </tr>
+                <tr>
+                    <td>test-cross-1</td>
+                    <td>Cross-Website Video</td>
+                    <td>Orange (#ff9800)</td>
+                    <td id="button-cross"></td>
+                </tr>
+                <tr>
+                    <td>test-none-1</td>
+                    <td>No Video</td>
+                    <td>Grey (#666)</td>
+                    <td id="button-none"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="test-button" onclick="testVideoButtons()">Generate Test Buttons</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Cross-Website Video Access Test</h2>
+        <input type="text" id="testNoteId" placeholder="Enter Note ID to test" style="padding: 8px; margin-right: 10px;">
+        <button class="test-button" onclick="testCrossWebsiteAccess()">Test Cross-Website Access</button>
+        <div id="accessResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. Real-time Log Monitor</h2>
+        <div id="logArea" class="log-area"></div>
+        <button class="test-button" onclick="clearLogs()">Clear Logs</button>
+    </div>
+
+    <script>
+        let logArea = document.getElementById('logArea');
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            logArea.textContent += `[${timestamp}] ${message}\n`;
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(message);
+        }
+        
+        function clearLogs() {
+            logArea.textContent = '';
+        }
+        
+        // Test 1: Background Bridge Connection
+        async function testBackgroundConnection() {
+            const result = document.getElementById('connectionResult');
+            result.textContent = 'Testing background bridge connection...';
+            
+            try {
+                log('Testing background bridge connection...');
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'ping'
+                });
+                
+                if (response && response.success) {
+                    result.textContent = '✅ Background bridge connected successfully!';
+                    result.style.color = '#4CAF50';
+                    log('✅ Background bridge connected');
+                } else {
+                    result.textContent = '❌ Background bridge connection failed';
+                    result.style.color = '#f44336';
+                    log('❌ Background bridge connection failed');
+                }
+            } catch (error) {
+                result.textContent = `❌ Error: ${error.message}`;
+                result.style.color = '#f44336';
+                log(`❌ Connection error: ${error.message}`);
+            }
+        }
+        
+        // Test 2: Video Registry Check
+        async function testVideoRegistry() {
+            const result = document.getElementById('registryResult');
+            result.textContent = 'Checking video registry...';
+            
+            try {
+                log('Checking video registry...');
+                
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getVideoRegistry'
+                });
+                
+                if (response && response.success) {
+                    const registry = response.registry || {};
+                    const videoCount = Object.keys(registry).length;
+                    
+                    result.textContent = `✅ Video Registry Retrieved!\nTotal videos: ${videoCount}\n\nRegistry content:\n${JSON.stringify(registry, null, 2)}`;
+                    result.style.color = '#4CAF50';
+                    log(`✅ Registry loaded: ${videoCount} videos found`);
+                    
+                    // Log individual videos
+                    Object.entries(registry).forEach(([noteId, metadata]) => {
+                        log(`📹 Video ${noteId}: ${metadata.term} (from ${metadata.sourceWebsite})`);
+                    });
+                } else {
+                    result.textContent = '⚠️ No video registry found or empty registry';
+                    result.style.color = '#ff9800';
+                    log('⚠️ Empty or missing video registry');
+                }
+            } catch (error) {
+                result.textContent = `❌ Error: ${error.message}`;
+                result.style.color = '#f44336';
+                log(`❌ Registry error: ${error.message}`);
+            }
+        }
+        
+        // Test 3: Mock Video Buttons
+        async function testVideoButtons() {
+            log('Generating test video buttons...');
+            
+            // Mock local video data
+            const mockLocalVideo = { blob: new Blob(['mock video data'], { type: 'video/webm' }) };
+            
+            // Create buttons for different scenarios
+            try {
+                // Local video button (blue)
+                const localButton = await createMockVideoButton('test-local-1', mockLocalVideo, false);
+                document.getElementById('button-local').appendChild(localButton);
+                log('✅ Created local video button (blue)');
+                
+                // Cross-website video button (orange) - mock registry entry
+                const crossButton = await createMockVideoButton('test-cross-1', null, true);
+                document.getElementById('button-cross').appendChild(crossButton);
+                log('✅ Created cross-website video button (orange)');
+                
+                // No video button (grey)
+                const noneButton = await createMockVideoButton('test-none-1', null, false);
+                document.getElementById('button-none').appendChild(noneButton);
+                log('✅ Created no-video button (grey)');
+                
+            } catch (error) {
+                log(`❌ Error creating test buttons: ${error.message}`);
+            }
+        }
+        
+        // Mock version of createVideoButton for testing
+        async function createMockVideoButton(noteId, videoData, hasCrossWebsiteVideo) {
+            const button = document.createElement('button');
+            button.className = 'video-btn';
+            button.dataset.noteId = noteId;
+            
+            // Initial loading state
+            button.textContent = '⏳';
+            button.style.cssText = `
+                background: #666;
+                color: white;
+                border: none;
+                padding: 4px 8px;
+                border-radius: 3px;
+                cursor: wait;
+                font-size: 12px;
+                margin-left: 2px;
+            `;
+            
+            // Simulate async checking
+            setTimeout(() => {
+                const hasLocalVideo = videoData && videoData.blob;
+                
+                if (hasLocalVideo) {
+                    // Local video - blue
+                    button.textContent = '▶️';
+                    button.title = 'Phát video đã lưu (Local)';
+                    button.style.background = '#2196f3';
+                    button.style.cursor = 'pointer';
+                    button.onclick = () => log(`🎬 Playing local video for ${noteId}`);
+                    
+                } else if (hasCrossWebsiteVideo) {
+                    // Cross-website video - orange with indicator
+                    button.textContent = '▶️';
+                    button.title = 'Phát video từ website khác';
+                    button.style.background = '#ff9800';
+                    button.style.cursor = 'pointer';
+                    button.style.position = 'relative';
+                    
+                    // Add cross-website indicator
+                    const indicator = document.createElement('span');
+                    indicator.textContent = '🌐';
+                    indicator.style.cssText = `
+                        position: absolute;
+                        top: -2px;
+                        right: -2px;
+                        font-size: 8px;
+                        background: rgba(0,0,0,0.7);
+                        border-radius: 50%;
+                        width: 12px;
+                        height: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    `;
+                    button.appendChild(indicator);
+                    button.onclick = () => log(`🌐 Playing cross-website video for ${noteId}`);
+                    
+                } else {
+                    // No video - grey
+                    button.textContent = '📹';
+                    button.title = 'Không có video để phát';
+                    button.style.background = '#666';
+                    button.style.cursor = 'not-allowed';
+                    button.style.opacity = '0.5';
+                    button.disabled = true;
+                }
+            }, 500);
+            
+            return button;
+        }
+        
+        // Test 4: Cross-Website Video Access
+        async function testCrossWebsiteAccess() {
+            const noteId = document.getElementById('testNoteId').value;
+            const result = document.getElementById('accessResult');
+            
+            if (!noteId) {
+                result.textContent = '⚠️ Please enter a Note ID to test';
+                result.style.color = '#ff9800';
+                return;
+            }
+            
+            result.textContent = `Testing cross-website access for note: ${noteId}...`;
+            log(`🔍 Testing cross-website access for note: ${noteId}`);
+            
+            try {
+                // Test background bridge access
+                const response = await chrome.runtime.sendMessage({
+                    action: 'getVideoFromBridge',
+                    noteId: noteId
+                });
+                
+                if (response && response.success && response.videoData) {
+                    result.textContent = `✅ Cross-website video found!\nMetadata: ${JSON.stringify(response.videoData.metadata, null, 2)}`;
+                    result.style.color = '#4CAF50';
+                    log(`✅ Cross-website video found for ${noteId}`);
+                } else {
+                    result.textContent = `⚠️ No cross-website video found for note: ${noteId}`;
+                    result.style.color = '#ff9800';
+                    log(`⚠️ No cross-website video for ${noteId}`);
+                }
+            } catch (error) {
+                result.textContent = `❌ Error: ${error.message}`;
+                result.style.color = '#f44336';
+                log(`❌ Cross-website access error: ${error.message}`);
+            }
+        }
+        
+        // Initialize logging
+        log('🎥 Video Button Test Page loaded');
+        log('📡 Ready to test cross-website video functionality');
+        
+        // Auto-test connection on load
+        setTimeout(testBackgroundConnection, 1000);
+    </script>
+</body>
+</html>

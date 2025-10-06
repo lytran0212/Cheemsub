@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Cache History Cross-Domain</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .success { border-left-color: #28a745; background: #d4edda; }
+        .warning { border-left-color: #ffc107; background: #fff3cd; }
+        .error { border-left-color: #dc3545; background: #f8d7da; }
+        
+        video {
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .vocab-demo {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .cache-status {
+            background: #343a40;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Cache History Cross-Domain</h1>
+        
+        <div class="test-section warning">
+            <h3>⚠️ Yêu cầu test:</h3>
+            <ol>
+                <li>Cài extension CheemsUbs vào Chrome và reload trang này</li>
+                <li>Mở popup extension và tải subtitle bất kỳ</li>
+                <li>Thêm vài từ vựng vào note sheet</li>
+                <li>Nhấn nút 📚 để mở cache history panel</li>
+                <li>Nhấn Import để lưu cache hiện tại</li>
+                <li>Mở tab mới với domain khác và kiểm tra cache history</li>
+            </ol>
+        </div>
+        
+        <video controls>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="vocab-demo">
+            <h3>Demo Vocabulary để test:</h3>
+            <p><strong>Word 1:</strong> "Hello" - Xin chào</p>
+            <p><strong>Word 2:</strong> "World" - Thế giới</p>
+            <p><strong>Word 3:</strong> "Test" - Thử nghiệm</p>
+            <p><strong>Word 4:</strong> "Cache" - Bộ nhớ đệm</p>
+            <p><strong>Word 5:</strong> "History" - Lịch sử</p>
+            <small><em>Khi thêm đủ 5 từ, cache sẽ tự động lưu!</em></small>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔍 Kiểm tra functionality:</h3>
+            <button onclick="checkCacheStatus()">Check Cache Status</button>
+            <button onclick="testCrossDomain()">Test Cross Domain</button>
+            <button onclick="simulateVocab()">Add Demo Vocab</button>
+            <div id="cacheStatus" class="cache-status">Nhấn "Check Cache Status" để xem trạng thái cache...</div>
+        </div>
+        
+        <div class="test-section success">
+            <h3>✅ Expected Results:</h3>
+            <ul>
+                <li><strong>Vocabulary Cache:</strong> Chỉ hiển thị trên domain hiện tại (localStorage)</li>
+                <li><strong>Cache History:</strong> Hiển thị giống nhau trên mọi domain (Chrome storage)</li>
+                <li><strong>Import/Export:</strong> Hoạt động từ mọi trang web</li>
+                <li><strong>Auto-save:</strong> Tự động lưu mỗi 5 từ vựng được thêm</li>
+            </ul>
+        </div>
+        
+        <div class="test-section error">
+            <h3>🚨 Nếu có lỗi:</h3>
+            <ul>
+                <li>Chrome extension chưa cài đặt đúng</li>
+                <li>Permission "storage" chưa được cấp</li>
+                <li>Content script chưa inject thành công</li>
+                <li>Background service worker không hoạt động</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let statusUpdateInterval;
+        
+        function checkCacheStatus() {
+            const statusDiv = document.getElementById('cacheStatus');
+            
+            // Check if extension is loaded
+            if (typeof chrome === 'undefined' || !chrome.storage) {
+                statusDiv.textContent = 'LỖEI: Chrome extension không được phát hiện hoặc permission storage chưa có.';
+                statusDiv.style.background = '#dc3545';
+                return;
+            }
+            
+            statusDiv.style.background = '#28a745';
+            statusDiv.textContent = 'Đang kiểm tra cache status...\n';
+            
+            // Start real-time monitoring
+            if (statusUpdateInterval) clearInterval(statusUpdateInterval);
+            statusUpdateInterval = setInterval(async () => {
+                try {
+                    // Check localStorage vocabulary (domain-specific)
+                    const localVocab = JSON.parse(localStorage.getItem('cheemsubs_notes') || '[]');
+                    
+                    // Check Chrome storage cache history (cross-domain)
+                    const chromeResult = await chrome.storage.local.get(['cheemsubs_cache_history']);
+                    const cacheHistory = chromeResult.cheemsubs_cache_history || [];
+                    
+                    statusDiv.textContent = `Cache Status Report (${new Date().toLocaleTimeString()}):
+┌─ LOCAL VOCABULARY (localStorage) ─────────────
+│ Domain: ${window.location.hostname}
+│ Count: ${localVocab.length} words
+│ Storage: PER-DOMAIN only
+│ 
+├─ CACHE HISTORY (Chrome Storage) ─────────────
+│ Count: ${cacheHistory.length} versions
+│ Storage: CROSS-DOMAIN sync
+│ Latest: ${cacheHistory[0] ? cacheHistory[0].dateString : 'None'}
+│ 
+└─ SYNC STATUS ────────────────────────────────
+  ✓ Extension loaded: YES
+  ✓ Storage permission: YES
+  ✓ Content script: ${document.getElementById('toggleBtn') ? 'YES' : 'NO'}
+  ✓ Cache accessible: ${cacheHistory ? 'YES' : 'NO'}`;
+                    
+                } catch (error) {
+                    statusDiv.textContent = `ERROR: ${error.message}`;
+                    statusDiv.style.background = '#dc3545';
+                    clearInterval(statusUpdateInterval);
+                }
+            }, 1000);
+        }
+        
+        function testCrossDomain() {
+            const newWindow = window.open('https://www.youtube.com', '_blank');
+            alert('Đã mở YouTube. Cài extension và kiểm tra nút 📚 Cache History có cùng dữ liệu không!');
+        }
+        
+        function simulateVocab() {
+            // This would require the extension to be loaded
+            alert('Thêm vocabulary thông qua note sheet của extension để test auto-save functionality!');
+        }
+        
+        // Auto-start monitoring when page loads
+        window.addEventListener('load', () => {
+            setTimeout(checkCacheStatus, 1000);
+        });
+        
+        // Show current domain info
+        document.addEventListener('DOMContentLoaded', () => {
+            const domainInfo = document.createElement('div');
+            domainInfo.className = 'test-section';
+            domainInfo.innerHTML = `
+                <h3>🌐 Current Domain Info:</h3>
+                <p><strong>Domain:</strong> ${window.location.hostname}</p>
+                <p><strong>URL:</strong> ${window.location.href}</p>
+                <p><strong>Protocol:</strong> ${window.location.protocol}</p>
+                <small>Cache History nên có cùng dữ liệu trên mọi domain khác!</small>
+            `;
+            document.querySelector('.container').appendChild(domainInfo);
+        });
+    </script>
+</body>
+</html>

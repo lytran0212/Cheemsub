@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flashcard List Test</title>
+    <style>
+        body {
+            background: #2a2a3a;
+            color: #333;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .flashcard-header {
+            background: url('stickers/flashcard.png') center center no-repeat;
+            background-size: cover;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .flashcard-container {
+            height: calc(100vh - 80px);
+            background: #2a2a3a;
+            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .flip-card {
+            width: 90%;
+            max-width: 800px;
+            height: 80%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        
+        .flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-front {
+            background: #1a1a2a;
+            color: #ccc;
+        }
+        
+        .card-back {
+            background: transparent;
+            transform: rotateY(180deg);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .card-back-content {
+            font-family: 'Courier New', monospace;
+            color: white;
+            font-weight: bold;
+            text-shadow: 
+                -1px -1px 0 #000,
+                 1px -1px 0 #000,
+                -1px  1px 0 #000,
+                 1px  1px 0 #000;
+            font-size: 16px;
+            line-height: 1.6;
+            width: 100%;
+        }
+        
+        .card-section {
+            margin-bottom: 30px;
+        }
+        
+        .card-section h3 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-section-content {
+            font-size: 20px;
+            line-height: 1.8;
+        }
+        
+        .controls-bottom {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 25px;
+            background: rgba(42, 42, 58, 0.9);
+        }
+        
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.2s ease;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .btn-list {
+            background-image: url('stickers/list.png');
+        }
+        
+        .btn-prev {
+            background-image: url('stickers/previous card.png');
+        }
+        
+        .btn-next {
+            background-image: url('stickers/next card.png');
+        }
+        
+        .btn-close {
+            background-image: url('stickers/close.png');
+        }
+        
+        .btn-card {
+            background-image: url('stickers/card.png');
+        }
+        
+        .card-counter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 60px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="flashcard-header">
+        📚 Flashcard Mode
+    </div>
+    
+    <div class="flashcard-container">
+        <div class="content-left">
+            <div id="flashcard-content">
+                <h3 style="color: #E0E0E0; margin-bottom: 15px;">TỪ</h3>
+                <div style="background: #3a3a5a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <span style="color: white; font-size: 18px;">代筆</span>
+                </div>
+                
+                <h3 style="color: #E0E0E0; margin-bottom: 15px;">ROMA JI</h3>
+                <div style="background: #3a3a5a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <span style="color: white;">daihitsu</span>
+                </div>
+                
+                <h3 style="color: #E0E0E0; margin-bottom: 15px;">HÁN</h3>
+                <div style="background: #3a3a5a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <span style="color: white;">ĐẠI BÚT</span>
+                </div>
+                
+                <h3 style="color: #E0E0E0; margin-bottom: 15px;">VÍ DỤ</h3>
+                <div style="background: #3a3a5a; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <span style="color: white;">(ミサカ) ミサカが代筆しました</span>
+                </div>
+            </div>
+            
+            <div id="console-log" style="padding: 10px; margin-top: 20px; font-family: monospace; font-size: 12px; color: #ccc;">
+                <strong>Console Log:</strong><br>
+            </div>
+        </div>
+        
+        <div class="video-right">
+            <div style="text-align: center;">
+                <div style="color: #888; margin-bottom: 20px;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">🔇</div>
+                    <div>Không có audio</div>
+                    <div style="font-size: 12px; margin-top: 5px;">Video đã tắm tiếng</div>
+                    <div style="font-size: 12px; color: #666;">💡 Tip: Chụp video frame để lưu context</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls-bottom">
+        <button id="flashcardListBtn" class="control-btn btn-list" title="Show flashcard list"></button>
+        <button id="prevFlashcard" class="control-btn btn-prev" title="Previous card"></button>
+        <div class="card-counter">1 / 3</div>
+        <button id="nextFlashcard" class="control-btn btn-next" title="Next card"></button>
+        <button id="closeFlashcard" class="control-btn btn-close" title="Close flashcard"></button>
+    </div>
+
+    <script>
+        // Mock flashcard data for testing
+        const flashcardNotes = [
+            { id: 1, word: 'Hello', meaning: 'Xin chào', example: 'Hello world' },
+            { id: 2, word: 'Goodbye', meaning: 'Tạm biệt', example: 'Goodbye friend' },
+            { id: 3, word: 'Thank you', meaning: 'Cảm ơn', example: 'Thank you very much' }
+        ];
+        
+        let currentFlashcardIndex = 0;
+        
+        function log(message) {
+            const consoleLog = document.getElementById('console-log');
+            consoleLog.innerHTML += '<br>' + new Date().toLocaleTimeString() + ': ' + message;
+            console.log(message);
+        }
+        
+        function loadColumnConfig() {
+            return [
+                { id: 'word', name: 'Word' },
+                { id: 'meaning', name: 'Meaning' },
+                { id: 'example', name: 'Example' }
+            ];
+        }
+        
+        function showFlashcardList() {
+            log('showFlashcardList called');
+            
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'flashcardListOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 1000000001;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            `;
+            
+            // Create list container
+            const listContainer = document.createElement('div');
+            listContainer.style.cssText = `
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                padding: 20px;
+                max-width: 80%;
+                max-height: 80%;
+                overflow-y: auto;
+                color: #333;
+                font-family: Arial, sans-serif;
+                min-width: 500px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            `;
+            
+            // Create header
+            const header = document.createElement('div');
+            header.style.cssText = `
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid #ddd;
+            `;
+            
+            header.innerHTML = `
+                <h3 style="margin: 0; color: #333;">📋 Flashcard List (${flashcardNotes.length} cards)</h3>
+                <button id="closeFlashcardList" style="background: #666; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">✕ Close</button>
+            `;
+            
+            // Create flashcard list
+            const flashcardList = document.createElement('div');
+            flashcardList.style.cssText = `
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                max-height: 400px;
+                overflow-y: auto;
+            `;
+            
+            // Get column configuration
+            const columns = loadColumnConfig();
+            
+            // Create flashcard items
+            flashcardNotes.forEach((note, index) => {
+                const item = document.createElement('div');
+                item.style.cssText = `
+                    padding: 12px;
+                    border: 1px solid #ddd;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    background: ${index === currentFlashcardIndex ? '#f0f0f0' : '#fafafa'};
+                    ${index === currentFlashcardIndex ? 'border-color: #666;' : ''}
+                `;
+                
+                // Create preview content
+                let previewContent = '';
+                const maxLength = 60;
+                
+                columns.forEach(column => {
+                    const value = note[column.id] || '';
+                    if (value.trim()) {
+                        const truncated = value.length > maxLength ? value.substring(0, maxLength) + '...' : value;
+                        previewContent += `<div style="margin-bottom: 5px;"><strong style="color: #666;">${column.name}:</strong> ${truncated}</div>`;
+                    }
+                });
+                
+                item.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 5px;">Card ${index + 1}</div>
+                            ${previewContent}
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-left: 10px;">
+                            ${index === currentFlashcardIndex ? '← Current' : ''}
+                        </div>
+                    </div>
+                `;
+                
+                // Add hover effects
+                item.addEventListener('mouseenter', () => {
+                    if (index !== currentFlashcardIndex) {
+                        item.style.background = '#f5f5f5';
+                        item.style.borderColor = '#bbb';
+                    }
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    if (index !== currentFlashcardIndex) {
+                        item.style.background = '#fafafa';
+                        item.style.borderColor = '#ddd';
+                    }
+                });
+                
+                // Add click handler to navigate to flashcard
+                item.addEventListener('click', () => {
+                    currentFlashcardIndex = index;
+                    log(`Jumped to flashcard ${index + 1}`);
+                    document.body.removeChild(overlay);
+                });
+                
+                flashcardList.appendChild(item);
+            });
+            
+            // Assemble the components
+            listContainer.appendChild(header);
+            listContainer.appendChild(flashcardList);
+            overlay.appendChild(listContainer);
+            
+            // Add close handler
+            header.querySelector('#closeFlashcardList').addEventListener('click', () => {
+                document.body.removeChild(overlay);
+            });
+            
+            // Close on overlay click
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    document.body.removeChild(overlay);
+                }
+            });
+            
+            document.body.appendChild(overlay);
+            
+            log('Flashcard list overlay created and added to DOM');
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            log('DOM loaded, initializing buttons');
+            
+            const flashcardListBtn = document.getElementById('flashcardListBtn');
+            if (flashcardListBtn) {
+                log('Flashcard list button found, adding event listener');
+                flashcardListBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    log('Flashcard list button clicked');
+                    showFlashcardList();
+                });
+            } else {
+                log('ERROR: Flashcard list button not found!');
+            }
+            
+            // Other button handlers for testing
+            document.getElementById('prevFlashcard').addEventListener('click', () => {
+                log('Previous button clicked');
+            });
+            
+            document.getElementById('nextFlashcard').addEventListener('click', () => {
+                log('Next button clicked');
+            });
+            
+            document.getElementById('closeFlashcard').addEventListener('click', () => {
+                log('Close button clicked');
+            });
+        });
+    </script>
+</body>
+</html>

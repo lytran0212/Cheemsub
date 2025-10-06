@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Flashcard Font Settings - Cheemsubs Extension</title>
+    
+    <!-- Load Google Fonts for Vietnamese/Japanese fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Yuji+Mai&family=Cherry+Bomb+One&family=RocknRoll+One&family=Zen+Kurenaido&family=Stick&family=Yuji+Syuku&family=Zen+Maru+Gothic&family=Kiwi+Maru&family=New+Tegomin&family=Kaisei+HarunoUmi&family=DotGothic16&family=Yusei+Magic&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .font-preview {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .font-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+        .font-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .font-sample {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .font-sample-large {
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+        }
+        .instructions {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+            margin-bottom: 20px;
+        }
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            color: #2e7d32;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .test-video {
+            width: 100%;
+            height: 300px;
+            background: #000;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ffeaa7;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .checklist {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            margin-top: 20px;
+        }
+        .checklist h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .checklist ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎨 Test Font Settings cho Flashcard</h1>
+        
+        <div class="instructions">
+            <h3>🎯 Hướng dẫn kiểm tra Font Settings:</h3>
+            <ol>
+                <li>Đảm bảo extension Cheemsubs đã được load và active</li>
+                <li>Upload một file SRT để tạo flashcard</li>
+                <li>Mở chế độ flashcard bằng cách click vào video</li>
+                <li>Click vào nút 🎨 Font ▼ trong flashcard</li>
+                <li><strong>Test chính:</strong> Thử chọn các font khác nhau từ dropdown</li>
+                <li>Kiểm tra font có áp dụng cho cả mặt trước và mặt sau của card không</li>
+                <li>Lật card để xem font có nhất quán trên cả hai mặt</li>
+                <li>Test các thiết lập khác: size, color, shadow</li>
+            </ol>
+        </div>
+        
+        <div class="font-preview">
+            <h3>📝 Danh sách Font mới trong Flashcard:</h3>
+            
+            <div class="font-item">
+                <div class="font-name">Kosugi Maru (Mặc định)</div>
+                <div class="font-sample" style="font-family: 'Kosugi Maru';">Tiếng Việt: Xin chào các bạn! 🌸</div>
+                <div class="font-sample-large" style="font-family: 'Kosugi Maru';">日本語: こんにちは</div>
+            </div>
+            
+            <div class="font-item">
+                <div class="font-name">Adobe Kaiti</div>
+                <div class="font-sample" style="font-family: 'Adobe Kaiti Std', serif;">Tiếng Việt: Font chữ đẹp cho học tập</div>
+                <div class="font-sample-large" style="font-family: 'Adobe Kaiti Std', serif;">中文: 你好世界</div>
+            </div>
+            
+            <div class="font-item">
+                <div class="font-name">Cherry Bomb One</div>
+                <div class="font-sample" style="font-family: 'Cherry Bomb One', cursive;">Tiếng Việt: Font vui nhộn và năng động!</div>
+                <div class="font-sample-large" style="font-family: 'Cherry Bomb One', cursive;">English: Fun & Dynamic!</div>
+            </div>
+            
+            <div class="font-item">
+                <div class="font-name">Zen Maru Gothic</div>
+                <div class="font-sample" style="font-family: 'Zen Maru Gothic', sans-serif;">Tiếng Việt: Font hiện đại và dễ đọc</div>
+                <div class="font-sample-large" style="font-family: 'Zen Maru Gothic', sans-serif;">日本語: 読みやすい</div>
+            </div>
+            
+            <div class="font-item">
+                <div class="font-name">New Tegomin</div>
+                <div class="font-sample" style="font-family: 'New Tegomin', serif;">Tiếng Việt: Font đặc biệt cho việc học</div>
+                <div class="font-sample-large" style="font-family: 'New Tegomin', serif;">漢字: 学習用フォント</div>
+            </div>
+            
+            <div class="font-item">
+                <div class="font-name">Yusei Magic</div>
+                <div class="font-sample" style="font-family: 'Yusei Magic', sans-serif;">Tiếng Việt: Font ma thuật và độc đáo</div>
+                <div class="font-sample-large" style="font-family: 'Yusei Magic', sans-serif;">マジック: 魔法のフォント</div>
+            </div>
+        </div>
+        
+        <video class="test-video" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <div>Video test để kiểm tra extension và font settings</div>
+        </video>
+        
+        <div class="checklist">
+            <h3>📋 Checklist kiểm tra Font Settings:</h3>
+            <ul>
+                <li>☐ Extension loaded thành công</li>
+                <li>☐ SRT file uploaded và flashcard mở được</li>
+                <li>☐ Dropdown font 🎨 Font ▼ hiển thị đúng</li>
+                <li>☐ <strong>Danh sách font mới hiển thị đầy đủ (16 fonts)</strong></li>
+                <li>☐ <strong>Font mặc định là Kosugi Maru</strong></li>
+                <li>☐ <strong>Thay đổi font áp dụng cho mặt sau (text content)</strong></li>
+                <li>☐ <strong>Thay đổi font áp dụng cho mặt trước (nếu có text)</strong></li>
+                <li>☐ <strong>Font nhất quán khi lật card</strong></li>
+                <li>☐ <strong>Font size, color, shadow hoạt động đúng</strong></li>
+                <li>☐ <strong>Settings được lưu và load lại đúng</strong></li>
+                <li>☐ <strong>Dropdown không bị đóng khi click bên trong</strong></li>
+                <li>☐ <strong>Font hiển thị đẹp với tiếng Việt và các ngôn ngữ khác</strong></li>
+            </ul>
+        </div>
+        
+        <div class="note">
+            <strong>📝 Các thay đổi đã thực hiện:</strong><br>
+            ✅ Thay thế 8 font cũ bằng 16 font mới tương tự subtitle<br>
+            ✅ Cập nhật font mặc định từ "Courier New" thành "Kosugi Maru"<br>
+            ✅ Cải thiện hàm updateFlashcardText() để áp dụng font cho cả mặt trước và sau<br>
+            ✅ Cập nhật renderFlashcardContent() để sử dụng font mặc định mới<br>
+            ✅ Sử dụng text-shadow phù hợp với nhiều ngôn ngữ<br>
+            ✅ Load Google Fonts để hỗ trợ hiển thị đúng các font đặc biệt
+        </div>
+    </div>
+
+    <script>
+        // Log để debug
+        console.log('Font settings test page loaded');
+        
+        // Test font loading
+        document.fonts.ready.then(() => {
+            console.log('All fonts loaded successfully');
+        });
+    </script>
+</body>
+</html>

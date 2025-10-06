@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Font Dropdown Fix - Cheemsubs Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-video {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #2196f3;
+            margin-bottom: 20px;
+        }
+        .instructions h3 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        .test-results {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            margin-top: 20px;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .fail {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ffeaa7;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Test Font Dropdown Fix</h1>
+        
+        <div class="instructions">
+            <h3>🔧 Hướng dẫn kiểm tra sửa lỗi Font Dropdown:</h3>
+            <ol>
+                <li>Đảm bảo extension Cheemsubs đã được load và active</li>
+                <li>Upload một file SRT bất kỳ vào extension</li>
+                <li>Mở chế độ flashcard bằng cách click vào video và chọn flashcard mode</li>
+                <li>Trong flashcard window, tìm nút "🎨 Font ▼"</li>
+                <li>Click vào nút Font để mở dropdown</li>
+                <li><strong>Test chính:</strong> Click vào các phần tử bên trong dropdown (select boxes, sliders, color options)</li>
+                <li>Kiểm tra xem dropdown có bị đóng hay không khi click vào các phần tử bên trong</li>
+                <li>Dropdown chỉ nên đóng khi click bên ngoài dropdown hoặc click vào nút Font lần nữa</li>
+            </ol>
+        </div>
+        
+        <video class="test-video" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <div>Video test để kiểm tra extension</div>
+        </video>
+        
+        <div class="test-results">
+            <h3>📋 Checklist kiểm tra:</h3>
+            <ul>
+                <li>☐ Extension loaded thành công</li>
+                <li>☐ SRT file uploaded thành công</li>
+                <li>☐ Flashcard mode mở được</li>
+                <li>☐ Font dropdown hiển thị</li>
+                <li>☐ <strong>Font Family select box</strong> có thể thay đổi được mà không bị đóng dropdown</li>
+                <li>☐ <strong>Font Size slider</strong> có thể kéo được mà không bị đóng dropdown</li>
+                <li>☐ <strong>Color options</strong> có thể click được mà không bị đóng dropdown</li>
+                <li>☐ <strong>Text Shadow slider</strong> có thể kéo được mà không bị đóng dropdown</li>
+                <li>☐ <strong>Font Weight select box</strong> có thể thay đổi được mà không bị đóng dropdown</li>
+                <li>☐ Dropdown chỉ đóng khi click outside hoặc click nút Font button</li>
+            </ul>
+        </div>
+        
+        <div class="note">
+            <strong>📝 Ghi chú:</strong> Sau khi sửa code, dropdown font trong flashcard mode sẽ không còn bị đóng khi bạn click vào các phần tử điều khiển bên trong như select box, slider, hay color picker. Bây giờ bạn có thể tự do chỉnh font mà không lo bị gián đoạn.
+        </div>
+    </div>
+
+    <script>
+        // Log để debug
+        console.log('Test page loaded - ready for font dropdown testing');
+        
+        // Thêm event listener để track khi user test
+        document.addEventListener('click', (e) => {
+            console.log('Click detected on:', e.target);
+        });
+    </script>
+</body>
+</html>

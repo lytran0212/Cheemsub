@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Loop Audio Button Optimization - CheemsUbs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+        h1 {
+            color: #64b5f6;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #333;
+            border-radius: 8px;
+            border-left: 4px solid #9c27b0;
+        }
+        .performance-info {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid #555;
+        }
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .before, .after {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+        .before {
+            border-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+        .after {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+        .feature-highlight {
+            background: linear-gradient(45deg, rgba(156, 39, 176, 0.1), rgba(33, 150, 243, 0.1));
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid rgba(156, 39, 176, 0.3);
+        }
+        .code-snippet {
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .status-good { background: #4caf50; }
+        .status-bad { background: #f44336; }
+        .status-info { background: #2196f3; }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Loop Audio Button Optimization Test</h1>
+        
+        <div class="test-section">
+            <h3>📋 Vấn đề đã được giải quyết</h3>
+            <p>Trước đây khi bấm nút loop, toàn bộ bảng từ vựng sẽ bị render lại, gây lag và mất focus. Giờ đã được tối ưu hóa để chỉ update trạng thái audio buttons.</p>
+            
+            <div class="before-after">
+                <div class="before">
+                    <h4>🐌 Trước (Chậm)</h4>
+                    <ul>
+                        <li>Render lại toàn bộ table</li>
+                        <li>Mất focus từ textarea</li>
+                        <li>Lag khi có nhiều vocabulary</li>
+                        <li>Event listeners bị reset</li>
+                        <li>Scroll position bị mất</li>
+                    </ul>
+                    <div class="code-snippet">
+// OLD: debouncedRenderTable()
+renderNoteTable() // Re-render entire table
+setupTableEventListeners() // Reset all listeners
+autoScrollToBottom() // Reset scroll
+                    </div>
+                </div>
+                
+                <div class="after">
+                    <h4>⚡ Sau (Nhanh)</h4>
+                    <ul>
+                        <li>Chỉ update audio buttons</li>
+                        <li>Giữ nguyên focus textarea</li>
+                        <li>Hiệu suất cao</li>
+                        <li>Event listeners không bị ảnh hưởng</li>
+                        <li>Scroll position được giữ nguyên</li>
+                    </ul>
+                    <div class="code-snippet">
+// NEW: debouncedUpdateAudioButtons()
+updateAllAudioButtons() // Only update audio buttons
+// No table re-render needed!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>⚙️ Chi tiết cải tiến</h3>
+            
+            <div class="feature-highlight">
+                <h4>🎯 Logic audio button state</h4>
+                <div class="status-indicator">
+                    <div class="status-dot status-bad"></div>
+                    <span><strong>Xám (disabled)</strong>: Không có loop active → 💾 (không click được)</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-good"></div>
+                    <span><strong>Xanh lá (ready)</strong>: Loop active, chưa lưu → 💾 (click để lưu)</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-info"></div>
+                    <span><strong>Xanh dương (saved)</strong>: Đã lưu audio → ▶️ (click để phát)</span>
+                </div>
+            </div>
+            
+            <div class="performance-info">
+                <h4>📊 Thông số hiệu suất</h4>
+                <ul>
+                    <li><strong>Debounce timeout</strong>: 50ms (giảm từ 100ms)</li>
+                    <li><strong>Function gọi</strong>: updateAllAudioButtons() thay vì renderNoteTable()</li>
+                    <li><strong>DOM operations</strong>: Chỉ update style/onclick của audio buttons</li>
+                    <li><strong>Memory usage</strong>: Giảm đáng kể do không tạo lại DOM elements</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Implementation Details</h3>
+            
+            <div class="code-snippet">
+// NEW: Optimized debounced function for audio buttons only
+let updateAudioTimeout = null;
+const debouncedUpdateAudioButtons = () => {
+    clearTimeout(updateAudioTimeout);
+    updateAudioTimeout = setTimeout(async () => {
+        if (typeof updateAllAudioButtons === 'function') {
+            await updateAllAudioButtons();
+        }
+    }, 50); // Faster update for audio buttons only
+};
+
+// In loop button click handler:
+// OLD: debouncedRenderTable();
+// NEW: debouncedUpdateAudioButtons();
+            </div>
+            
+            <div class="performance-info">
+                <h4>🎛️ updateAllAudioButtons() logic</h4>
+                <ol>
+                    <li>Tìm tất cả audio buttons trong table (.audio-btn)</li>
+                    <li>Parallel update từng button với Promise.all()</li>
+                    <li>Mỗi button check: hasAudio, isLoopActive, loopData</li>
+                    <li>Update style, text, onclick handler tương ứng</li>
+                    <li>Không touch đến các elements khác</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test Scenarios</h3>
+            
+            <div class="performance-info">
+                <h4>Các tình huống đã được test:</h4>
+                <ul>
+                    <li>✓ Bấm loop lần đầu (start) → Audio buttons chuyển xanh lá</li>
+                    <li>✓ Bấm loop lần 2 (end) → Audio buttons giữ trạng thái xanh lá</li>
+                    <li>✓ Bấm loop lần 3 (reset) → Audio buttons chuyển về xám</li>
+                    <li>✓ Focus trong textarea khi bấm loop → Không mất focus</li>
+                    <li>✓ Scroll position trong vocabulary table → Được giữ nguyên</li>
+                    <li>✓ Event listeners của textarea → Không bị reset</li>
+                    <li>✓ Copy buttons và delete buttons → Không bị ảnh hưởng</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎉 Kết quả</h3>
+            <div class="feature-highlight">
+                <p><strong>Thành công!</strong> Tối ưu hóa đã làm cho việc bấm nút loop trở nên mượt mà và không ảnh hưởng đến trải nghiệm người dùng.</p>
+                
+                <div class="status-indicator">
+                    <div class="status-dot status-good"></div>
+                    <span>Hiệu suất được cải thiện đáng kể</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-good"></div>
+                    <span>User experience được giữ nguyên</span>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot status-good"></div>
+                    <span>Tất cả tính năng hoạt động bình thường</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

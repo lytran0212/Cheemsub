@@ -1,0 +1,7 @@
+{
+  "download_dir": "D:\\download",
+  "field_name": "video",
+  "allowed_extensions": [".mp4", ".webm", ".mkv", ".mp3", ".m4a", ".wav"],
+  "max_age_minutes": 30,
+  "filename_prefix": ""
+}

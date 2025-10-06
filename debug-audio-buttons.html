@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Audio Buttons - Cheemsubs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .debug-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        .button.secondary {
+            background: #2196F3;
+        }
+        .button.danger {
+            background: #f44336;
+        }
+        .log {
+            background: #f8f8f8;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            border-radius: 3px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐛 Debug Audio Buttons</h1>
+        
+        <div class="debug-section">
+            <h3>📋 Debug Actions</h3>
+            <button class="button" onclick="checkExtensionLoaded()">Check Extension Loaded</button>
+            <button class="button secondary" onclick="listAllAudioButtons()">List All Audio Buttons</button>
+            <button class="button secondary" onclick="checkAudioDataInDB()">Check Audio Data in IndexedDB</button>
+            <button class="button" onclick="forceUpdateAllButtons()">Force Update All Audio Buttons</button>
+            <button class="button danger" onclick="clearLogs()">Clear Logs</button>
+        </div>
+
+        <div class="debug-section">
+            <h3>🔧 Manual Fixes</h3>
+            <button class="button" onclick="renderNoteTable()">Re-render Note Table</button>
+            <button class="button secondary" onclick="testSpecificNote()">Test Specific Note ID</button>
+            <input type="text" id="noteIdInput" placeholder="Enter note ID" style="margin: 5px; padding: 5px;">
+        </div>
+
+        <div class="debug-section">
+            <h3>📊 Current Status</h3>
+            <div id="status" class="status info">Ready for debugging</div>
+        </div>
+
+        <div class="debug-section">
+            <h3>📝 Debug Logs</h3>
+            <div id="debugLog" class="log">Debug logs will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        let logContent = '';
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}\n`;
+            logContent += logEntry;
+            document.getElementById('debugLog').textContent = logContent;
+            
+            // Update status
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.textContent = message;
+            
+            console.log(message);
+        }
+
+        function clearLogs() {
+            logContent = '';
+            document.getElementById('debugLog').textContent = 'Debug logs cleared...';
+            log('Logs cleared', 'info');
+        }
+
+        async function checkExtensionLoaded() {
+            try {
+                if (typeof window.loadVocabularyNotes === 'function') {
+                    log('✅ Extension loaded - vocabulary functions found', 'success');
+                    
+                    const notes = await window.loadVocabularyNotes();
+                    log(`Found ${notes.length} notes in database`, 'info');
+                    
+                    if (document.querySelector('[id*="noteSheet"]')) {
+                        log('✅ Note sheet UI is visible', 'success');
+                    } else {
+                        log('⚠️ Note sheet UI not visible', 'warning');
+                    }
+                } else {
+                    log('❌ Extension not loaded or vocabulary functions not found', 'error');
+                }
+            } catch (e) {
+                log(`❌ Error checking extension: ${e.message}`, 'error');
+            }
+        }
+
+        async function listAllAudioButtons() {
+            try {
+                const audioButtons = document.querySelectorAll('.audio-btn');
+                log(`Found ${audioButtons.length} audio buttons in DOM`, 'info');
+                
+                for (let i = 0; i < audioButtons.length; i++) {
+                    const btn = audioButtons[i];
+                    const noteId = btn.dataset.noteId;
+                    const text = btn.textContent;
+                    const style = btn.style.background;
+                    const disabled = btn.disabled;
+                    
+                    log(`Button ${i + 1}: ID=${noteId}, Text=${text}, Background=${style}, Disabled=${disabled}`, 'info');
+                }
+            } catch (e) {
+                log(`❌ Error listing audio buttons: ${e.message}`, 'error');
+            }
+        }
+
+        async function checkAudioDataInDB() {
+            try {
+                if (typeof window.getAudioData === 'function') {
+                    const audioButtons = document.querySelectorAll('.audio-btn');
+                    log(`Checking audio data for ${audioButtons.length} buttons...`, 'info');
+                    
+                    for (const btn of audioButtons) {
+                        const noteId = btn.dataset.noteId;
+                        if (noteId) {
+                            const audioData = await window.getAudioData(noteId);
+                            if (audioData) {
+                                log(`✅ Note ${noteId}: Has audio data (${audioData.start}s-${audioData.end}s)`, 'success');
+                            } else {
+                                log(`❌ Note ${noteId}: No audio data found`, 'warning');
+                            }
+                        }
+                    }
+                } else {
+                    log('❌ getAudioData function not available', 'error');
+                }
+            } catch (e) {
+                log(`❌ Error checking audio data: ${e.message}`, 'error');
+            }
+        }
+
+        async function forceUpdateAllButtons() {
+            try {
+                if (typeof window.updateAllAudioButtons === 'function') {
+                    log('Forcing update of all audio buttons...', 'info');
+                    await window.updateAllAudioButtons();
+                    log('✅ All audio buttons updated', 'success');
+                } else {
+                    log('❌ updateAllAudioButtons function not available', 'error');
+                }
+            } catch (e) {
+                log(`❌ Error updating buttons: ${e.message}`, 'error');
+            }
+        }
+
+        async function renderNoteTable() {
+            try {
+                if (typeof window.fastRenderNoteTable === 'function') {
+                    log('Re-rendering note table...', 'info');
+                    await window.fastRenderNoteTable();
+                    log('✅ Note table re-rendered', 'success');
+                } else if (typeof window.renderNoteTable === 'function') {
+                    log('Re-rendering note table (fallback)...', 'info');
+                    await window.renderNoteTable();
+                    log('✅ Note table re-rendered', 'success');
+                } else {
+                    log('❌ Render functions not available', 'error');
+                }
+            } catch (e) {
+                log(`❌ Error rendering table: ${e.message}`, 'error');
+            }
+        }
+
+        async function testSpecificNote() {
+            try {
+                const noteId = document.getElementById('noteIdInput').value.trim();
+                if (!noteId) {
+                    log('❌ Please enter a note ID', 'error');
+                    return;
+                }
+                
+                log(`Testing note ID: ${noteId}`, 'info');
+                
+                // Check if note exists
+                if (typeof window.getAudioData === 'function') {
+                    const audioData = await window.getAudioData(noteId);
+                    if (audioData) {
+                        log(`✅ Note ${noteId} has audio data: ${JSON.stringify(audioData)}`, 'success');
+                    } else {
+                        log(`⚠️ Note ${noteId} has no audio data`, 'warning');
+                    }
+                }
+                
+                // Update specific button
+                if (typeof window.updateAudioButtonForNote === 'function') {
+                    await window.updateAudioButtonForNote(noteId);
+                    log(`✅ Updated button for note ${noteId}`, 'success');
+                } else {
+                    log('❌ updateAudioButtonForNote function not available', 'error');
+                }
+                
+            } catch (e) {
+                log(`❌ Error testing note: ${e.message}`, 'error');
+            }
+        }
+
+        // Auto-check extension on load
+        window.addEventListener('load', () => {
+            setTimeout(checkExtensionLoaded, 1000);
+        });
+    </script>
+</body>
+</html>

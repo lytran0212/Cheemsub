@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Auto Download Excel - CheemsUbs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #444;
+        }
+        h1 {
+            color: #64b5f6;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #333;
+            border-radius: 8px;
+            border-left: 4px solid #9c27b0;
+        }
+        button {
+            background: linear-gradient(45deg, #9c27b0, #2196f3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(156, 39, 176, 0.4);
+        }
+        .counter-display {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid #555;
+        }
+        .log-area {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #333;
+        }
+        .feature-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #555;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle-switch.active {
+            background: #9c27b0;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .toggle-switch.active::after {
+            transform: translateX(26px);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-enabled { background: #4caf50; }
+        .status-disabled { background: #f44336; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Auto Download Excel Feature</h1>
+        
+        <div class="test-section">
+            <h3>📊 Tính năng tự động tải Excel</h3>
+            <p>Tính năng này sẽ tự động tải xuống file Excel mỗi khi bạn lưu được 5 từ vựng mới.</p>
+            
+            <div class="feature-toggle">
+                <span>Auto Download Excel:</span>
+                <div class="toggle-switch active" id="autoDownloadToggle"></div>
+                <span id="toggleStatus">
+                    <span class="status-indicator status-enabled"></span>Đang bật
+                </span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📈 Bộ đếm từ vựng</h3>
+            <div class="counter-display">
+                <strong>Số từ vựng mới đã thêm:</strong> 
+                <span id="vocabularyCounter">0</span> / 5
+            </div>
+            <button onclick="addTestVocabulary()">➕ Thêm từ vựng test</button>
+            <button onclick="resetCounter()">🔄 Reset bộ đếm</button>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Test Cases</h3>
+            <button onclick="addMultipleVocabulary(3)">Thêm 3 từ vựng</button>
+            <button onclick="addMultipleVocabulary(5)">Thêm 5 từ vựng (trigger download)</button>
+            <button onclick="addMultipleVocabulary(7)">Thêm 7 từ vựng (trigger + reset)</button>
+            <button onclick="testImportReset()">Test Import Reset Counter</button>
+            <button onclick="testExportReset()">Test Export Reset Counter</button>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Logs</h3>
+            <div class="log-area" id="logArea"></div>
+            <button onclick="clearLogs()">Xóa logs</button>
+        </div>
+    </div>
+
+    <!-- Include vocabulary-indexeddb.js -->
+    <script src="vocabulary-indexeddb.js"></script>
+    
+    <script>
+        // Test auto download Excel functionality
+        let testVocabularyCount = 0;
+        const TEST_THRESHOLD = 5;
+        let testAutoDownloadEnabled = true;
+        
+        function log(message) {
+            const logArea = document.getElementById('logArea');
+            const timestamp = new Date().toLocaleTimeString();
+            logArea.innerHTML += `[${timestamp}] ${message}\n`;
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateCounterDisplay() {
+            document.getElementById('vocabularyCounter').textContent = testVocabularyCount;
+        }
+        
+        function updateToggleDisplay() {
+            const toggle = document.getElementById('autoDownloadToggle');
+            const status = document.getElementById('toggleStatus');
+            
+            if (testAutoDownloadEnabled) {
+                toggle.classList.add('active');
+                status.innerHTML = '<span class="status-indicator status-enabled"></span>Đang bật';
+            } else {
+                toggle.classList.remove('active');
+                status.innerHTML = '<span class="status-indicator status-disabled"></span>Đã tắt';
+            }
+        }
+        
+        async function createTestExcelFile(count) {
+            try {
+                // Simulate Excel file creation
+                const csvContent = '\uFEFF' + 
+                    'STT,Từ,Ví dụ,Nghĩa,Audio\n' +
+                    Array.from({length: count}, (_, i) => 
+                        `${i+1},test_word_${i+1},test example ${i+1},test meaning ${i+1},`
+                    ).join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/[:-]/g, '');
+                const filename = `CheemsUbs_Test_Vocabulary_${timestamp}.csv`;
+                
+                const downloadLink = document.createElement('a');
+                downloadLink.href = url;
+                downloadLink.download = filename;
+                downloadLink.style.display = 'none';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                
+                log(`📁 Auto-downloaded test Excel file: ${filename} (${count} entries)`);
+                return true;
+            } catch (error) {
+                log(`❌ Error creating test Excel file: ${error.message}`);
+                return false;
+            }
+        }
+        
+        async function addTestVocabulary() {
+            if (!testAutoDownloadEnabled) {
+                log('⚠️ Auto download is disabled - skipping counter increment');
+                return;
+            }
+            
+            testVocabularyCount++;
+            updateCounterDisplay();
+            log(`📝 Added test vocabulary (${testVocabularyCount}/${TEST_THRESHOLD})`);
+            
+            if (testVocabularyCount >= TEST_THRESHOLD) {
+                await createTestExcelFile(testVocabularyCount);
+                testVocabularyCount = 0;
+                updateCounterDisplay();
+                log(`🎉 Reached ${TEST_THRESHOLD} vocabulary! File downloaded and counter reset.`);
+            }
+        }
+        
+        async function addMultipleVocabulary(count) {
+            log(`🚀 Starting bulk add: ${count} vocabulary words`);
+            
+            for (let i = 0; i < count; i++) {
+                await addTestVocabulary();
+                // Small delay to see the counter increment
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            
+            log(`✅ Completed adding ${count} vocabulary words`);
+        }
+        
+        function resetCounter() {
+            testVocabularyCount = 0;
+            updateCounterDisplay();
+            log('🔄 Counter reset manually');
+        }
+        
+        function testImportReset() {
+            log('📥 Simulating Excel import...');
+            testVocabularyCount = 0;
+            updateCounterDisplay();
+            log('🔄 Counter reset due to import operation');
+        }
+        
+        function testExportReset() {
+            log('📤 Simulating Excel export...');
+            testVocabularyCount = 0;
+            updateCounterDisplay();
+            log('🔄 Counter reset due to export operation');
+        }
+        
+        function clearLogs() {
+            document.getElementById('logArea').innerHTML = '';
+        }
+        
+        // Toggle auto download feature
+        document.getElementById('autoDownloadToggle').addEventListener('click', function() {
+            testAutoDownloadEnabled = !testAutoDownloadEnabled;
+            updateToggleDisplay();
+            log(`⚙️ Auto download ${testAutoDownloadEnabled ? 'enabled' : 'disabled'}`);
+        });
+        
+        // Initialize display
+        updateCounterDisplay();
+        updateToggleDisplay();
+        log('🎯 Test environment initialized');
+        log('💡 Click "Thêm từ vựng test" to simulate adding vocabulary');
+        log('📊 Excel will auto-download when counter reaches 5');
+    </script>
+</body>
+</html>
